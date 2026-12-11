@@ -1,0 +1,2596 @@
+{
+  "interfaceTypes": {
+    "Isco2423GovernedArtifact": {
+      "apiName": "Isco2423GovernedArtifact",
+      "rid": "ri.interface.Isco2423GovernedArtifact",
+      "properties": {
+        "validationDigest": {
+          "rid": "ri.interface.Isco2423GovernedArtifact.validationDigest",
+          "apiName": "validationDigest",
+          "displayName": "Validation Digest",
+          "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "dataType": {
+            "type": "string"
+          },
+          "required": false,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "rid": "ri.interface.Isco2423GovernedArtifact.executionMode",
+          "apiName": "executionMode",
+          "displayName": "Execution Mode",
+          "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
+          "dataType": {
+            "type": "string"
+          },
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "rid": "ri.interface.Isco2423GovernedArtifact.egressPermitted",
+          "apiName": "egressPermitted",
+          "displayName": "Egress Permitted",
+          "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed).",
+          "dataType": {
+            "type": "boolean"
+          },
+          "required": false,
+          "typeClasses": []
+        },
+        "status": {
+          "rid": "ri.interface.Isco2423GovernedArtifact.status",
+          "apiName": "status",
+          "displayName": "Governance Status",
+          "description": "Fail-closed OSDK governance status.",
+          "dataType": {
+            "type": "string"
+          },
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "allProperties": {
+        "validationDigest": {
+          "rid": "ri.interface.Isco2423GovernedArtifact.validationDigest",
+          "apiName": "validationDigest",
+          "displayName": "Validation Digest",
+          "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "dataType": {
+            "type": "string"
+          },
+          "required": false,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "rid": "ri.interface.Isco2423GovernedArtifact.executionMode",
+          "apiName": "executionMode",
+          "displayName": "Execution Mode",
+          "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
+          "dataType": {
+            "type": "string"
+          },
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "rid": "ri.interface.Isco2423GovernedArtifact.egressPermitted",
+          "apiName": "egressPermitted",
+          "displayName": "Egress Permitted",
+          "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed).",
+          "dataType": {
+            "type": "boolean"
+          },
+          "required": false,
+          "typeClasses": []
+        },
+        "status": {
+          "rid": "ri.interface.Isco2423GovernedArtifact.status",
+          "apiName": "status",
+          "displayName": "Governance Status",
+          "description": "Fail-closed OSDK governance status.",
+          "dataType": {
+            "type": "string"
+          },
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "allPropertiesV2": {},
+      "extendsInterfaces": [],
+      "allExtendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "displayName": "ISCO-2423 Governed Artifact",
+      "description": "Common interface for ISCO-08 2423 Community Careers Practice entities governed under Green-Cross (ADR-2608130100), Credential Cards (ADR-0093), CareersGovernor hard invariants, and deterministic SDK parity.",
+      "links": {},
+      "allLinks": {}
+    }
+  },
+  "sharedPropertyTypes": {
+    "validationDigest": {
+      "rid": "ri.spt.validationDigest",
+      "apiName": "validationDigest",
+      "displayName": "Validation Digest",
+      "description": "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+      "dataType": {
+        "type": "string"
+      },
+      "typeClasses": []
+    },
+    "executionMode": {
+      "rid": "ri.spt.executionMode",
+      "apiName": "executionMode",
+      "displayName": "Execution Mode",
+      "description": "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
+      "dataType": {
+        "type": "string"
+      },
+      "typeClasses": []
+    },
+    "egressPermitted": {
+      "rid": "ri.spt.egressPermitted",
+      "apiName": "egressPermitted",
+      "displayName": "Egress Permitted",
+      "description": "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed).",
+      "dataType": {
+        "type": "boolean"
+      },
+      "typeClasses": []
+    },
+    "status": {
+      "rid": "ri.spt.status",
+      "apiName": "status",
+      "displayName": "Governance Status",
+      "description": "Fail-closed OSDK governance status.",
+      "dataType": {
+        "type": "string"
+      },
+      "typeClasses": []
+    }
+  },
+  "objectTypes": {
+    "OccupationUnit": {
+      "objectType": {
+        "apiName": "OccupationUnit",
+        "description": "Verified ISCO-08 2423 occupation blueprint identity derived from blueprint.edn and checked against repository source naming.",
+        "displayName": "Occupation Unit",
+        "pluralDisplayName": "",
+        "primaryKey": "unitId",
+        "titleProperty": "occupationTitle",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "unitId": {
+            "displayName": "UnitId",
+            "rid": "ri.OccupationUnit.unitId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "sourceName": {
+            "displayName": "SourceName",
+            "rid": "ri.OccupationUnit.sourceName",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "iscoCode": {
+            "displayName": "IscoCode",
+            "rid": "ri.OccupationUnit.iscoCode",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "occupationTitle": {
+            "displayName": "OccupationTitle",
+            "rid": "ri.OccupationUnit.occupationTitle",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "classificationLabel": {
+            "displayName": "ClassificationLabel",
+            "rid": "ri.OccupationUnit.classificationLabel",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "domain": {
+            "displayName": "Domain",
+            "rid": "ri.OccupationUnit.domain",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "governorName": {
+            "displayName": "GovernorName",
+            "rid": "ri.OccupationUnit.governorName",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "license": {
+            "displayName": "License",
+            "rid": "ri.OccupationUnit.license",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "roboticsEnabled": {
+            "displayName": "RoboticsEnabled",
+            "rid": "ri.OccupationUnit.roboticsEnabled",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "blueprintSha256": {
+            "displayName": "BlueprintSha256",
+            "rid": "ri.OccupationUnit.blueprintSha256",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "egressPermitted": {
+            "displayName": "EgressPermitted",
+            "rid": "ri.OccupationUnit.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "dryRunVerified": {
+            "displayName": "DryRunVerified",
+            "rid": "ri.OccupationUnit.dryRunVerified",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "executionMode": {
+            "displayName": "ExecutionMode",
+            "rid": "ri.OccupationUnit.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "validationDigest": {
+            "displayName": "ValidationDigest",
+            "rid": "ri.OccupationUnit.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "status": {
+            "displayName": "Status",
+            "rid": "ri.OccupationUnit.status",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "verifiedAt": {
+            "displayName": "VerifiedAt",
+            "rid": "ri.OccupationUnit.verifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.OccupationUnit",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "Isco2423GovernedArtifact": {
+          "properties": {},
+          "propertiesV2": {},
+          "links": {},
+          "actionTypes": {}
+        }
+      },
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.OccupationUnit.unit-advisory-cases.CareerAdvisoryCase",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "advisoryCases",
+          "displayName": "Career Advisory Case",
+          "objectTypeApiName": "CareerAdvisoryCase"
+        },
+        {
+          "linkTypeRid": "ri.OccupationUnit.unit-physics-gates.PhysicsSpecGate",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "physicsSpecGates",
+          "displayName": "Physics Spec Gate",
+          "objectTypeApiName": "PhysicsSpecGate"
+        },
+        {
+          "linkTypeRid": "ri.OccupationUnit.unit-console-snapshots.ConsoleRenderSnapshot",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "consoleSnapshots",
+          "displayName": "Console Render Snapshot",
+          "objectTypeApiName": "ConsoleRenderSnapshot"
+        },
+        {
+          "linkTypeRid": "ri.OccupationUnit.unit-release-builds.AppReleaseBuild",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "releaseBuilds",
+          "displayName": "App Release Build",
+          "objectTypeApiName": "AppReleaseBuild"
+        }
+      ]
+    },
+    "CareerAdvisoryCase": {
+      "objectType": {
+        "apiName": "CareerAdvisoryCase",
+        "description": "Governed CareersAdvisor -> CareersGovernor case enforcing HARD invariants (registered client, :propose-only effect, registered candidate/vacancy, recorded candidate consent, and deterministic skills-subset inclusion).",
+        "displayName": "Career Advisory Case",
+        "pluralDisplayName": "",
+        "primaryKey": "caseId",
+        "titleProperty": "summary",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "caseId": {
+            "displayName": "CaseId",
+            "rid": "ri.CareerAdvisoryCase.caseId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "unitId": {
+            "displayName": "UnitId",
+            "rid": "ri.CareerAdvisoryCase.unitId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "summary": {
+            "displayName": "Summary",
+            "rid": "ri.CareerAdvisoryCase.summary",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "opKind": {
+            "displayName": "OpKind",
+            "rid": "ri.CareerAdvisoryCase.opKind",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "effectKind": {
+            "displayName": "EffectKind",
+            "rid": "ri.CareerAdvisoryCase.effectKind",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "clientRegistered": {
+            "displayName": "ClientRegistered",
+            "rid": "ri.CareerAdvisoryCase.clientRegistered",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "candidateRegistered": {
+            "displayName": "CandidateRegistered",
+            "rid": "ri.CareerAdvisoryCase.candidateRegistered",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "vacancyRegistered": {
+            "displayName": "VacancyRegistered",
+            "rid": "ri.CareerAdvisoryCase.vacancyRegistered",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "candidateConsentRecorded": {
+            "displayName": "CandidateConsentRecorded",
+            "rid": "ri.CareerAdvisoryCase.candidateConsentRecorded",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "skillsSubsetSatisfied": {
+            "displayName": "SkillsSubsetSatisfied",
+            "rid": "ri.CareerAdvisoryCase.skillsSubsetSatisfied",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "confidenceBps": {
+            "displayName": "ConfidenceBps",
+            "rid": "ri.CareerAdvisoryCase.confidenceBps",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "governorVerdict": {
+            "displayName": "GovernorVerdict",
+            "rid": "ri.CareerAdvisoryCase.governorVerdict",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "hardViolationCount": {
+            "displayName": "HardViolationCount",
+            "rid": "ri.CareerAdvisoryCase.hardViolationCount",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "requiresHumanSignoff": {
+            "displayName": "RequiresHumanSignoff",
+            "rid": "ri.CareerAdvisoryCase.requiresHumanSignoff",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "egressPermitted": {
+            "displayName": "EgressPermitted",
+            "rid": "ri.CareerAdvisoryCase.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "dryRunVerified": {
+            "displayName": "DryRunVerified",
+            "rid": "ri.CareerAdvisoryCase.dryRunVerified",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "executionMode": {
+            "displayName": "ExecutionMode",
+            "rid": "ri.CareerAdvisoryCase.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "validationDigest": {
+            "displayName": "ValidationDigest",
+            "rid": "ri.CareerAdvisoryCase.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "status": {
+            "displayName": "Status",
+            "rid": "ri.CareerAdvisoryCase.status",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "evaluatedAt": {
+            "displayName": "EvaluatedAt",
+            "rid": "ri.CareerAdvisoryCase.evaluatedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.CareerAdvisoryCase",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "Isco2423GovernedArtifact": {
+          "properties": {},
+          "propertiesV2": {},
+          "links": {},
+          "actionTypes": {}
+        }
+      },
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.OccupationUnit.unit-advisory-cases.CareerAdvisoryCase",
+          "status": "ACTIVE",
+          "apiName": "occupationUnit",
+          "displayName": "Occupation Unit",
+          "objectTypeApiName": "OccupationUnit",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "unitId"
+        }
+      ]
+    },
+    "PhysicsSpecGate": {
+      "objectType": {
+        "apiName": "PhysicsSpecGate",
+        "description": "Physical-AI specification case declared in physics.edn (manipulator torque or AMR onboarding-kit delivery cycle-time boundary).",
+        "displayName": "Physics Spec Gate",
+        "pluralDisplayName": "",
+        "primaryKey": "gateId",
+        "titleProperty": "caseKey",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "gateId": {
+            "displayName": "GateId",
+            "rid": "ri.PhysicsSpecGate.gateId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "unitId": {
+            "displayName": "UnitId",
+            "rid": "ri.PhysicsSpecGate.unitId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "schemaVersion": {
+            "displayName": "SchemaVersion",
+            "rid": "ri.PhysicsSpecGate.schemaVersion",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "caseKey": {
+            "displayName": "CaseKey",
+            "rid": "ri.PhysicsSpecGate.caseKey",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "kind": {
+            "displayName": "Kind",
+            "rid": "ri.PhysicsSpecGate.kind",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "sweepParam": {
+            "displayName": "SweepParam",
+            "rid": "ri.PhysicsSpecGate.sweepParam",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "sweepCount": {
+            "displayName": "SweepCount",
+            "rid": "ri.PhysicsSpecGate.sweepCount",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "quantity": {
+            "displayName": "Quantity",
+            "rid": "ri.PhysicsSpecGate.quantity",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "limitMaxBasis": {
+            "displayName": "LimitMaxBasis",
+            "rid": "ri.PhysicsSpecGate.limitMaxBasis",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "boundaryValid": {
+            "displayName": "BoundaryValid",
+            "rid": "ri.PhysicsSpecGate.boundaryValid",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "physicsSha256": {
+            "displayName": "PhysicsSha256",
+            "rid": "ri.PhysicsSpecGate.physicsSha256",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "egressPermitted": {
+            "displayName": "EgressPermitted",
+            "rid": "ri.PhysicsSpecGate.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "dryRunVerified": {
+            "displayName": "DryRunVerified",
+            "rid": "ri.PhysicsSpecGate.dryRunVerified",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "executionMode": {
+            "displayName": "ExecutionMode",
+            "rid": "ri.PhysicsSpecGate.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "validationDigest": {
+            "displayName": "ValidationDigest",
+            "rid": "ri.PhysicsSpecGate.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "status": {
+            "displayName": "Status",
+            "rid": "ri.PhysicsSpecGate.status",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "verifiedAt": {
+            "displayName": "VerifiedAt",
+            "rid": "ri.PhysicsSpecGate.verifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.PhysicsSpecGate",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "Isco2423GovernedArtifact": {
+          "properties": {},
+          "propertiesV2": {},
+          "links": {},
+          "actionTypes": {}
+        }
+      },
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.OccupationUnit.unit-physics-gates.PhysicsSpecGate",
+          "status": "ACTIVE",
+          "apiName": "occupationUnit",
+          "displayName": "Occupation Unit",
+          "objectTypeApiName": "OccupationUnit",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "unitId"
+        }
+      ]
+    },
+    "ConsoleRenderSnapshot": {
+      "objectType": {
+        "apiName": "ConsoleRenderSnapshot",
+        "description": "Plain-text structured snapshot extracted from docs/samples/operator-console.html with zero raw HTML passthrough.",
+        "displayName": "Console Render Snapshot",
+        "pluralDisplayName": "",
+        "primaryKey": "snapshotId",
+        "titleProperty": "consoleTitle",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "snapshotId": {
+            "displayName": "SnapshotId",
+            "rid": "ri.ConsoleRenderSnapshot.snapshotId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "unitId": {
+            "displayName": "UnitId",
+            "rid": "ri.ConsoleRenderSnapshot.unitId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "consoleTitle": {
+            "displayName": "ConsoleTitle",
+            "rid": "ri.ConsoleRenderSnapshot.consoleTitle",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "sectionCount": {
+            "displayName": "SectionCount",
+            "rid": "ri.ConsoleRenderSnapshot.sectionCount",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "tableCount": {
+            "displayName": "TableCount",
+            "rid": "ri.ConsoleRenderSnapshot.tableCount",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "sampleSha256": {
+            "displayName": "SampleSha256",
+            "rid": "ri.ConsoleRenderSnapshot.sampleSha256",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "noRawHtmlVerified": {
+            "displayName": "NoRawHtmlVerified",
+            "rid": "ri.ConsoleRenderSnapshot.noRawHtmlVerified",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "egressPermitted": {
+            "displayName": "EgressPermitted",
+            "rid": "ri.ConsoleRenderSnapshot.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "dryRunVerified": {
+            "displayName": "DryRunVerified",
+            "rid": "ri.ConsoleRenderSnapshot.dryRunVerified",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "executionMode": {
+            "displayName": "ExecutionMode",
+            "rid": "ri.ConsoleRenderSnapshot.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "validationDigest": {
+            "displayName": "ValidationDigest",
+            "rid": "ri.ConsoleRenderSnapshot.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "status": {
+            "displayName": "Status",
+            "rid": "ri.ConsoleRenderSnapshot.status",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "verifiedAt": {
+            "displayName": "VerifiedAt",
+            "rid": "ri.ConsoleRenderSnapshot.verifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.ConsoleRenderSnapshot",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "Isco2423GovernedArtifact": {
+          "properties": {},
+          "propertiesV2": {},
+          "links": {},
+          "actionTypes": {}
+        }
+      },
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.OccupationUnit.unit-console-snapshots.ConsoleRenderSnapshot",
+          "status": "ACTIVE",
+          "apiName": "occupationUnit",
+          "displayName": "Occupation Unit",
+          "objectTypeApiName": "OccupationUnit",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "unitId"
+        }
+      ]
+    },
+    "AppReleaseBuild": {
+      "objectType": {
+        "apiName": "AppReleaseBuild",
+        "description": "Headless verification and static release receipt across local-node24 (21mbp) and awai-vm-linux recording deterministic SDK SHA-256, zero-.sh/.mjs hygiene, and app/dist/release.json pin counts.",
+        "displayName": "App Release Build",
+        "pluralDisplayName": "",
+        "primaryKey": "releaseId",
+        "titleProperty": "appId",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "releaseId": {
+            "displayName": "ReleaseId",
+            "rid": "ri.AppReleaseBuild.releaseId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "unitId": {
+            "displayName": "UnitId",
+            "rid": "ri.AppReleaseBuild.unitId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "appId": {
+            "displayName": "AppId",
+            "rid": "ri.AppReleaseBuild.appId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "appVersion": {
+            "displayName": "AppVersion",
+            "rid": "ri.AppReleaseBuild.appVersion",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "runtimeProfile": {
+            "displayName": "RuntimeProfile",
+            "rid": "ri.AppReleaseBuild.runtimeProfile",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "executionPlane": {
+            "displayName": "ExecutionPlane",
+            "rid": "ri.AppReleaseBuild.executionPlane",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "sourceCommit": {
+            "displayName": "SourceCommit",
+            "rid": "ri.AppReleaseBuild.sourceCommit",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "sdkTreeSha256": {
+            "displayName": "SdkTreeSha256",
+            "rid": "ri.AppReleaseBuild.sdkTreeSha256",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "sdkSha256": {
+            "displayName": "SdkSha256",
+            "rid": "ri.AppReleaseBuild.sdkSha256",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "pinnedFileCount": {
+            "displayName": "PinnedFileCount",
+            "rid": "ri.AppReleaseBuild.pinnedFileCount",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "pinnedSourceCount": {
+            "displayName": "PinnedSourceCount",
+            "rid": "ri.AppReleaseBuild.pinnedSourceCount",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "shellScriptCount": {
+            "displayName": "ShellScriptCount",
+            "rid": "ri.AppReleaseBuild.shellScriptCount",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "mjsFileCount": {
+            "displayName": "MjsFileCount",
+            "rid": "ri.AppReleaseBuild.mjsFileCount",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "hygieneClean": {
+            "displayName": "HygieneClean",
+            "rid": "ri.AppReleaseBuild.hygieneClean",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "egressPermitted": {
+            "displayName": "EgressPermitted",
+            "rid": "ri.AppReleaseBuild.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "dryRunVerified": {
+            "displayName": "DryRunVerified",
+            "rid": "ri.AppReleaseBuild.dryRunVerified",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "executionMode": {
+            "displayName": "ExecutionMode",
+            "rid": "ri.AppReleaseBuild.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "validationDigest": {
+            "displayName": "ValidationDigest",
+            "rid": "ri.AppReleaseBuild.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "status": {
+            "displayName": "Status",
+            "rid": "ri.AppReleaseBuild.status",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "verifiedAt": {
+            "displayName": "VerifiedAt",
+            "rid": "ri.AppReleaseBuild.verifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.AppReleaseBuild",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "Isco2423GovernedArtifact": {
+          "properties": {},
+          "propertiesV2": {},
+          "links": {},
+          "actionTypes": {}
+        }
+      },
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.OccupationUnit.unit-release-builds.AppReleaseBuild",
+          "status": "ACTIVE",
+          "apiName": "occupationUnit",
+          "displayName": "Occupation Unit",
+          "objectTypeApiName": "OccupationUnit",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "unitId"
+        }
+      ]
+    }
+  },
+  "queryTypes": {},
+  "actionTypes": {
+    "register-occupation-unit": {
+      "rid": "ri.action.register-occupation-unit",
+      "apiName": "register-occupation-unit",
+      "displayName": "Register Occupation Unit",
+      "description": "Verify and register the ISCO-08 2423 OccupationUnit identity derived from blueprint.edn under ADR-2608130100 & ADR-0093.",
+      "parameters": {
+        "unitId": {
+          "displayName": "UnitId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "sourceName": {
+          "displayName": "SourceName",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "iscoCode": {
+          "displayName": "IscoCode",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "occupationTitle": {
+          "displayName": "OccupationTitle",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "classificationLabel": {
+          "displayName": "ClassificationLabel",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "domain": {
+          "displayName": "Domain",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "governorName": {
+          "displayName": "GovernorName",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "license": {
+          "displayName": "License",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "roboticsEnabled": {
+          "displayName": "RoboticsEnabled",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "blueprintSha256": {
+          "displayName": "BlueprintSha256",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "displayName": "EgressPermitted",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "dryRunVerified": {
+          "displayName": "DryRunVerified",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "executionMode": {
+          "displayName": "ExecutionMode",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "validationDigest": {
+          "displayName": "ValidationDigest",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "status": {
+          "displayName": "Status",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "validated",
+                    "value": "validated"
+                  },
+                  {
+                    "displayName": "planned",
+                    "value": "planned"
+                  },
+                  {
+                    "displayName": "verified",
+                    "value": "verified"
+                  },
+                  {
+                    "displayName": "rejected",
+                    "value": "rejected"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "verifiedAt": {
+          "displayName": "VerifiedAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "OccupationUnit"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "record-career-advisory-case": {
+      "rid": "ri.action.record-career-advisory-case",
+      "apiName": "record-career-advisory-case",
+      "displayName": "Record Career Advisory Case",
+      "description": "Evaluate and record a CareersAdvisor -> CareersGovernor case with fail-closed enforcement of consent, registered provenance, :propose-only effect, and deterministic skills inclusion.",
+      "parameters": {
+        "caseId": {
+          "displayName": "CaseId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "unitId": {
+          "displayName": "UnitId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "summary": {
+          "displayName": "Summary",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "opKind": {
+          "displayName": "OpKind",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "propose-placement",
+                    "value": "propose-placement"
+                  },
+                  {
+                    "displayName": "send-referral",
+                    "value": "send-referral"
+                  },
+                  {
+                    "displayName": "record-skills-update",
+                    "value": "record-skills-update"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "effectKind": {
+          "displayName": "EffectKind",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "clientRegistered": {
+          "displayName": "ClientRegistered",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "candidateRegistered": {
+          "displayName": "CandidateRegistered",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "vacancyRegistered": {
+          "displayName": "VacancyRegistered",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "candidateConsentRecorded": {
+          "displayName": "CandidateConsentRecorded",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "skillsSubsetSatisfied": {
+          "displayName": "SkillsSubsetSatisfied",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "confidenceBps": {
+          "displayName": "ConfidenceBps",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "governorVerdict": {
+          "displayName": "GovernorVerdict",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "approved",
+                    "value": "approved"
+                  },
+                  {
+                    "displayName": "held-hard-violation",
+                    "value": "held-hard-violation"
+                  },
+                  {
+                    "displayName": "escalated-human-signoff",
+                    "value": "escalated-human-signoff"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "hardViolationCount": {
+          "displayName": "HardViolationCount",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "requiresHumanSignoff": {
+          "displayName": "RequiresHumanSignoff",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "displayName": "EgressPermitted",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "dryRunVerified": {
+          "displayName": "DryRunVerified",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "executionMode": {
+          "displayName": "ExecutionMode",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "validationDigest": {
+          "displayName": "ValidationDigest",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "status": {
+          "displayName": "Status",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "validated",
+                    "value": "validated"
+                  },
+                  {
+                    "displayName": "planned",
+                    "value": "planned"
+                  },
+                  {
+                    "displayName": "verified",
+                    "value": "verified"
+                  },
+                  {
+                    "displayName": "rejected",
+                    "value": "rejected"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "evaluatedAt": {
+          "displayName": "EvaluatedAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "CareerAdvisoryCase"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "register-physics-spec-gate": {
+      "rid": "ri.action.register-physics-spec-gate",
+      "apiName": "register-physics-spec-gate",
+      "displayName": "Register Physics Spec Gate",
+      "description": "Verify and register a physical-AI specification case declared in physics.edn linked to its OccupationUnit.",
+      "parameters": {
+        "gateId": {
+          "displayName": "GateId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "unitId": {
+          "displayName": "UnitId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "schemaVersion": {
+          "displayName": "SchemaVersion",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "caseKey": {
+          "displayName": "CaseKey",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "kind": {
+          "displayName": "Kind",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "manipulator",
+                    "value": "manipulator"
+                  },
+                  {
+                    "displayName": "transport",
+                    "value": "transport"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "sweepParam": {
+          "displayName": "SweepParam",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "sweepCount": {
+          "displayName": "SweepCount",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "quantity": {
+          "displayName": "Quantity",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "limitMaxBasis": {
+          "displayName": "LimitMaxBasis",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "boundaryValid": {
+          "displayName": "BoundaryValid",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "physicsSha256": {
+          "displayName": "PhysicsSha256",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "displayName": "EgressPermitted",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "dryRunVerified": {
+          "displayName": "DryRunVerified",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "executionMode": {
+          "displayName": "ExecutionMode",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "validationDigest": {
+          "displayName": "ValidationDigest",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "status": {
+          "displayName": "Status",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "validated",
+                    "value": "validated"
+                  },
+                  {
+                    "displayName": "planned",
+                    "value": "planned"
+                  },
+                  {
+                    "displayName": "verified",
+                    "value": "verified"
+                  },
+                  {
+                    "displayName": "rejected",
+                    "value": "rejected"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "verifiedAt": {
+          "displayName": "VerifiedAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "PhysicsSpecGate"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "record-console-render-snapshot": {
+      "rid": "ri.action.record-console-render-snapshot",
+      "apiName": "record-console-render-snapshot",
+      "displayName": "Record Console Render Snapshot",
+      "description": "Verify and register an operator-console sample extraction snapshot with plain-text DOM safety.",
+      "parameters": {
+        "snapshotId": {
+          "displayName": "SnapshotId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "unitId": {
+          "displayName": "UnitId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "consoleTitle": {
+          "displayName": "ConsoleTitle",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "sectionCount": {
+          "displayName": "SectionCount",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "tableCount": {
+          "displayName": "TableCount",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "sampleSha256": {
+          "displayName": "SampleSha256",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "noRawHtmlVerified": {
+          "displayName": "NoRawHtmlVerified",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "displayName": "EgressPermitted",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "dryRunVerified": {
+          "displayName": "DryRunVerified",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "executionMode": {
+          "displayName": "ExecutionMode",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "validationDigest": {
+          "displayName": "ValidationDigest",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "status": {
+          "displayName": "Status",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "validated",
+                    "value": "validated"
+                  },
+                  {
+                    "displayName": "planned",
+                    "value": "planned"
+                  },
+                  {
+                    "displayName": "verified",
+                    "value": "verified"
+                  },
+                  {
+                    "displayName": "rejected",
+                    "value": "rejected"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "verifiedAt": {
+          "displayName": "VerifiedAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "ConsoleRenderSnapshot"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "record-app-release-build": {
+      "rid": "ri.action.record-app-release-build",
+      "apiName": "record-app-release-build",
+      "displayName": "Record App Release Build",
+      "description": "Record a headless local-node24 or awai-vm-linux verification and static app build receipt with deterministic SDK SHA-256 and zero-.sh/.mjs hygiene.",
+      "parameters": {
+        "releaseId": {
+          "displayName": "ReleaseId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "unitId": {
+          "displayName": "UnitId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "appId": {
+          "displayName": "AppId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "appVersion": {
+          "displayName": "AppVersion",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "runtimeProfile": {
+          "displayName": "RuntimeProfile",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "trusted-page-v1",
+                    "value": "trusted-page-v1"
+                  },
+                  {
+                    "displayName": "restricted-wasm-v1",
+                    "value": "restricted-wasm-v1"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "executionPlane": {
+          "displayName": "ExecutionPlane",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "awai-vm-linux",
+                    "value": "awai-vm-linux"
+                  },
+                  {
+                    "displayName": "local-node24",
+                    "value": "local-node24"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "sourceCommit": {
+          "displayName": "SourceCommit",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "sdkTreeSha256": {
+          "displayName": "SdkTreeSha256",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "sdkSha256": {
+          "displayName": "SdkSha256",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "pinnedFileCount": {
+          "displayName": "PinnedFileCount",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "pinnedSourceCount": {
+          "displayName": "PinnedSourceCount",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "shellScriptCount": {
+          "displayName": "ShellScriptCount",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "mjsFileCount": {
+          "displayName": "MjsFileCount",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "hygieneClean": {
+          "displayName": "HygieneClean",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "displayName": "EgressPermitted",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "dryRunVerified": {
+          "displayName": "DryRunVerified",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "executionMode": {
+          "displayName": "ExecutionMode",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "validationDigest": {
+          "displayName": "ValidationDigest",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "status": {
+          "displayName": "Status",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "validated",
+                    "value": "validated"
+                  },
+                  {
+                    "displayName": "planned",
+                    "value": "planned"
+                  },
+                  {
+                    "displayName": "verified",
+                    "value": "verified"
+                  },
+                  {
+                    "displayName": "rejected",
+                    "value": "rejected"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "verifiedAt": {
+          "displayName": "VerifiedAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "AppReleaseBuild"
+        }
+      ],
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "ontology": {
+    "apiName": "app-itonami-cloud-itonami-isco-2423",
+    "rid": "ri.ontology.itonami.ontology.app-itonami-cloud-itonami-isco-2423",
+    "displayName": "ISCO-08 2423 Community Careers Practice Governance Ontology",
+    "description": "Palantir Foundry OSDK ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2423: ISCO-08 2423 occupation blueprint identity, CareersGovernor hard invariants, physical-AI specification gates, operator-console extraction, and headless local/Awai-VM app release verification under ADR-2608130100 & ADR-0093."
+  },
+  "valueTypes": {}
+}
