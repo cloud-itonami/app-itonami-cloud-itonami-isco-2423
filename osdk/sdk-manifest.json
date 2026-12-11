@@ -1,0 +1,83 @@
+{
+  "ontologyRid": "ri.ontology.itonami.ontology.app-itonami-cloud-itonami-isco-2423",
+  "ontologyApiName": "app-itonami-cloud-itonami-isco-2423",
+  "sdkTreeSha256": "2521f162ef3834372f2910fbca7f5f11c820daf8cf08292088db86cb0b007476",
+  "sdkSha256": "52912582cd9780658ce9a9fd03c83c166be420525cfebf3591e75956219421c7",
+  "fileCount": 18,
+  "ontologyJsonSha256": "e55b06b04b31192cad6c86050cd034d7908671b782816a227d498ba8738c912c",
+  "ontologyMetadataSha256": "c90b037d4354587ee441a458db168488be8ddb06f616bf923d6d6d0f09728177",
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "3b37dc80eff064e9ca5ad2d28fefe159e5134ed56ad979c21dfb931bf6cbf212"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "72cad754cd0e9e2bc5763cf794abc1dcef2cd947c2a0876343a60ae1dd33938c"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "88d76207aba78f1d3b786f7d088907d32edb8e7ffdca7409cb8316d188bd2ac5"
+    },
+    {
+      "path": "sdk/ontology/actions/recordAppReleaseBuild.ts",
+      "sha256": "9e3763e040104b12d2cc52fec7b27febdcd3cdf0ab7ddd108e475f57df05340f"
+    },
+    {
+      "path": "sdk/ontology/actions/recordCareerAdvisoryCase.ts",
+      "sha256": "b92b4e82dcf71db80185029d05dd427eadb99c9ddc050899f31bc548b6f88371"
+    },
+    {
+      "path": "sdk/ontology/actions/recordConsoleRenderSnapshot.ts",
+      "sha256": "0b4c4ce30b6b8f9b91b6285ff9cd05561c081bca9dbe7db25108eb485a0833da"
+    },
+    {
+      "path": "sdk/ontology/actions/registerOccupationUnit.ts",
+      "sha256": "3975f5883eaae2c5f5053464c19ac0fc8c76d79eb8f4b987c3e51ee30734ceb7"
+    },
+    {
+      "path": "sdk/ontology/actions/registerPhysicsSpecGate.ts",
+      "sha256": "a5f347ef914d505223143fb3b9e938fc508858d3a5ba64391bcd9546ed958427"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "b8f981962036680af830f6e36db2b942cf45396029fb3e718bde672b67d22dd4"
+    },
+    {
+      "path": "sdk/ontology/interfaces/Isco2423GovernedArtifact.ts",
+      "sha256": "0ff651dc695d33b1552673c34e28c2ab1777445af11468267862228d2014c048"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "c572035d9c007bca3c28a6de930c0450e9be87eb504dcdd5af0de811accf5942"
+    },
+    {
+      "path": "sdk/ontology/objects/AppReleaseBuild.ts",
+      "sha256": "ed719f5c86eefa13ba9d7a871b2b92d610b27515474c2e7b9a4a569c3bc2448a"
+    },
+    {
+      "path": "sdk/ontology/objects/CareerAdvisoryCase.ts",
+      "sha256": "6021e7eea1fd1fbf25a066dd77f64027c308006324c02c98e71270c9941a6184"
+    },
+    {
+      "path": "sdk/ontology/objects/ConsoleRenderSnapshot.ts",
+      "sha256": "752ff37c2c31ea64aecd0a8039b30bc0d504be735325a06496f873119d505c6d"
+    },
+    {
+      "path": "sdk/ontology/objects/OccupationUnit.ts",
+      "sha256": "d3e5bad6d337413013a73db1342b6fd4fe8169f6724a54179f323e06cededc2f"
+    },
+    {
+      "path": "sdk/ontology/objects/PhysicsSpecGate.ts",
+      "sha256": "2cb0ac7e0625a53b47799bf5b22e072d019e4f858b1af60653b8338de34d1fa5"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

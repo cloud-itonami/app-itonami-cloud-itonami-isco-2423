@@ -37,7 +37,7 @@ on each launch, because the sandboxed guest has no localStorage.
 
 `itonami.runtime` in `package.json` names the client runtime profile.
 
-- `restricted-wasm-v1`, for every new repository (`scripts/scaffold.mjs` writes
+- `restricted-wasm-v1`, for every new repository (`scripts/scaffold.mts` writes
   it on a fresh stamp). `index.html` is a trusted host page
   (`src/host.html`, `src/host.js`) with the canonical runtime from
   `vendor/restricted-wasm-v1/`. The host verifies the guest document
@@ -58,7 +58,7 @@ on each launch, because the sandboxed guest has no localStorage.
 
 ## Where its data comes from
 
-`node scripts/build.mjs` reads the repository name from `itonami.source`
+`node scripts/build.mts` reads the repository name from `itonami.source`
 in `package.json`, plus `blueprint.edn`, `physics.edn` (when present)
 and `docs/samples/operator-console.html` (when present) next to `app/`,
 pins each source by SHA-256 digest in `dist/release.json`, and writes the
@@ -71,7 +71,7 @@ takes `ITONAMI_SOURCE_COMMIT` (40 hex) and `ITONAMI_SOURCE_DIRTY` (`true` or
 data. The build refuses to run when `package.json` or
 `src-tauri/tauri.conf.json` disagree with the derived identity, or when the
 blueprint id does not match the repository name; re-run
-`node scripts/scaffold.mjs` in that case.
+`node scripts/scaffold.mts` in that case.
 
 ## Consent and network
 
@@ -84,31 +84,31 @@ consent logic and no remote fallback.
 
 ## Build and test
 
-- `npm ci`
-- `npm run build`: static build into `app/dist/`.
-- `npm test`: builds, then runs `node --test test/*.test.mjs`.
-- `npm run build:desktop`: static build, then a Tauri desktop build.
-- `npm run build:android`: via `sh scripts/android-apk.sh` (needs the
+- `pnpm install --frozen-lockfile`
+- `pnpm --dir app run build`: static build into `app/dist/`.
+- `pnpm --dir app test`: builds, then runs `node --test test/*.test.mts`.
+- `pnpm --dir app run build:desktop`: static build, then a Tauri desktop build.
+- `pnpm --dir app run build:android`: via `node scripts/android-apk.mts` (needs the
   Android SDK + NDK 27, JDK 21, cargo/rustc on PATH, and the
   `aarch64-linux-android` Rust target). Each run starts from a fresh
   `tauri android init` (`src-tauri/gen/android/` is not in git) and writes the
   committed `android/MainActivity.kt` (edge-to-edge insets and system-bar
   colours from the page's `--bg`) into it, with the package taken from
-  `tauri.conf.json`'s identifier. `scripts/android-manifest.mjs` then removes
+  `tauri.conf.json`'s identifier. `scripts/android-manifest.mts` then removes
   `android.permission.INTERNET` (`tools:node="remove"`): the app makes no
   network request, and the Store lists every permission an APK asks for. After
   the build, `aapt2 dump permissions` must show no INTERNET (aapt2 from the
   newest Android SDK build-tools is required).
 - `src-tauri/Cargo.lock` is kept in the order cargo writes it
-  (`test/cargo-lock.test.mjs`), so a build leaves the checkout clean. After a
+  (`test/cargo-lock.test.mts`), so a build leaves the checkout clean. After a
   dependency change, let cargo rewrite it (for example
   `cargo update --workspace --offline` in `src-tauri/`, which changes no locked
   version) and commit the result. `cargo metadata --locked` does not detect an
   order-only difference.
 - `tauri android dev` loads the page from a development server and needs
-  INTERNET. It does not run `android-apk.sh`, so its manifest keeps the
-  permission; only the APK built by `npm run build:android` drops it.
-- `node scripts/scaffold.mjs <repo-root> [--repo <name>] [--no-icons]`:
+  INTERNET. It does not run `android-apk.mts`, so its manifest keeps the
+  permission; only the APK built by `pnpm --dir app run build:android` drops it.
+- `node scripts/scaffold.mts <repo-root> [--repo <name>] [--no-icons]`:
   stamp this template into a series repository and rewrite its identity
   files from the repository name and its `blueprint.edn`. The name comes
   from `--repo`, else from the last path segment of the git remote
