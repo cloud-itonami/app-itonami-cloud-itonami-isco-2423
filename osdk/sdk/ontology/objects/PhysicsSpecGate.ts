@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { OccupationUnit } from './OccupationUnit.js';
+import type { CareerAdvisoryCase } from './CareerAdvisoryCase.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,47 +17,43 @@ import type {
 
 export namespace PhysicsSpecGate {
   export type PropertyKeys =
-    | 'boundaryValid'
-    | 'caseKey'
-    | 'dryRunVerified'
+    | 'canonicalTargetId'
+    | 'checkedAt'
+    | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'gateId'
-    | 'kind'
-    | 'limitMaxBasis'
-    | 'physicsSha256'
-    | 'quantity'
-    | 'schemaVersion'
-    | 'status'
-    | 'sweepCount'
-    | 'sweepParam'
-    | 'unitId'
-    | 'validationDigest'
-    | 'verifiedAt';
+    | 'gateVerdict'
+    | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'specVersion'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly occupationUnit: $SingleLinkAccessor<OccupationUnit>;
+    readonly advisoryCase: CareerAdvisoryCase.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BoundaryValid'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly boundaryValid: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CaseKey'
+     *   display name: 'CheckedAt'
      */
-    readonly caseKey: $PropType['string'] | undefined;
+    readonly checkedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DryRunVerified'
+     *   display name: 'CreatedAt'
      */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -67,81 +63,57 @@ export namespace PhysicsSpecGate {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GateId'
+     *   display name: 'GateVerdict'
      */
-    readonly gateId: $PropType['string'];
+    readonly gateVerdict: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Kind'
+     *   display name: 'GovernanceStatus'
      */
-    readonly kind: $PropType['string'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LimitMaxBasis'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly limitMaxBasis: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhysicsSha256'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly physicsSha256: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Quantity'
+     *   display name: 'SpecVersion'
      */
-    readonly quantity: $PropType['string'] | undefined;
+    readonly specVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SchemaVersion'
+     *   display name: 'UpdatedAt'
      */
-    readonly schemaVersion: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Status'
-     */
-    readonly status: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SweepCount'
-     */
-    readonly sweepCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SweepParam'
-     */
-    readonly sweepParam: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'UnitId'
-     */
-    readonly unitId: $PropType['string'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerifiedAt'
-     */
-    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -163,16 +135,16 @@ export interface PhysicsSpecGate extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'PhysicsSpecGate';
-  primaryKeyApiName: 'gateId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: PhysicsSpecGate.ObjectSet;
     props: PhysicsSpecGate.Props;
     linksType: PhysicsSpecGate.Links;
     strictProps: PhysicsSpecGate.StrictProps;
-    requiredProps: 'gateId';
+    requiredProps: 'entityId';
     apiName: 'PhysicsSpecGate';
-    description: 'Physical-AI specification case declared in physics.edn (manipulator torque or AMR onboarding-kit delivery cycle-time boundary).';
+    description: 'A governance gate that validates physics-spec compliance before an advisory case may proceed to execution.';
     displayName: 'Physics Spec Gate';
     icon: {
       type: 'blueprint';
@@ -181,36 +153,36 @@ export interface PhysicsSpecGate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      Isco2423GovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      Isco2423GovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      occupationUnit: $ObjectMetadata.Link<OccupationUnit, false>;
+      advisoryCase: $ObjectMetadata.Link<CareerAdvisoryCase, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'gateId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BoundaryValid'
+       *   display name: 'CanonicalTargetId'
        */
-      boundaryValid: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CaseKey'
+       *   display name: 'CheckedAt'
        */
-      caseKey: $PropertyDef<'string', 'nullable', 'single'>;
+      checkedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DryRunVerified'
+       *   display name: 'CreatedAt'
        */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,85 +192,61 @@ export interface PhysicsSpecGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GateId'
+       *   display name: 'GateVerdict'
        */
-      gateId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      gateVerdict: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Kind'
+       *   display name: 'GovernanceStatus'
        */
-      kind: $PropertyDef<'string', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LimitMaxBasis'
+       *   display name: 'OntologyVerificationState'
        */
-      limitMaxBasis: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhysicsSha256'
+       *   display name: 'RepositoryAnchorId'
        */
-      physicsSha256: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Quantity'
+       *   display name: 'SpecVersion'
        */
-      quantity: $PropertyDef<'string', 'nullable', 'single'>;
+      specVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SchemaVersion'
+       *   display name: 'UpdatedAt'
        */
-      schemaVersion: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Status'
-       */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SweepCount'
-       */
-      sweepCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SweepParam'
-       */
-      sweepParam: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'UnitId'
-       */
-      unitId: $PropertyDef<'string', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerifiedAt'
-       */
-      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.PhysicsSpecGate';
     status: 'ACTIVE';
-    titleProperty: 'caseKey';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -308,7 +256,7 @@ export const PhysicsSpecGate = {
   type: 'object',
   apiName: 'PhysicsSpecGate',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'gateId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.PhysicsSpecGate',

@@ -1,22 +1,17 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
-import {
-  ADVISORY_OPS,
-  CLIENT_RUNTIME_PROFILES,
-  EXECUTION_MODES,
-  EXECUTION_PLANES,
-  GOVERNOR_VERDICTS,
-  OPERATION_STATUSES,
-  PHYSICS_KINDS,
-} from "./constants.mts";
 
 const str = () => ({ type: "string" as const });
 const int = () => ({ type: "integer" as const });
+const dbl = () => ({ type: "double" as const });
 const bool = () => ({ type: "boolean" as const });
 const ts = () => ({ type: "timestamp" as const });
 
@@ -28,450 +23,540 @@ const oneOf = (values: readonly string[]) => ({
   })),
 });
 
-const requiredStr = () => ({ customParameterType: "string" as const, required: true });
-const requiredInt = () => ({ customParameterType: "integer" as const, required: true });
-const requiredBool = () => ({ customParameterType: "boolean" as const, required: true });
-const requiredTs = () => ({ customParameterType: "timestamp" as const, required: true });
-const requiredChoice = (values: readonly string[]) => ({
+const reqStr = () => ({ customParameterType: "string" as const, required: true });
+const reqInt = () => ({ customParameterType: "integer" as const, required: true });
+const reqDbl = () => ({ customParameterType: "double" as const, required: true });
+const reqBool = () => ({ customParameterType: "boolean" as const, required: true });
+const reqTs = () => ({ customParameterType: "timestamp" as const, required: true });
+const reqChoice = (values: readonly string[]) => ({
   customParameterType: "string" as const,
   required: true,
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description:
-    "Canonical SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode (VALIDATE_ONLY or VALIDATE_AND_EXECUTE).",
+  packageName: "gov",
+  typeHint: "string",
 });
-
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress flag; defaults to false (fail-closed).",
+  packageName: "gov",
+  typeHint: "boolean",
+});
+export const sptGovernanceStatus = importSharedPropertyType({
+  apiName: "governanceStatus",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const sptStatus = defineSharedPropertyType({
-  apiName: "status",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance status.",
-});
-
-export const isco2423GovernedArtifact = defineInterface({
-  apiName: "Isco2423GovernedArtifact",
-  displayName: "ISCO-2423 Governed Artifact",
-  description:
-    "Common interface for ISCO-08 2423 Community Careers Practice entities governed under Green-Cross (ADR-2608130100), Credential Cards (ADR-0093), CareersGovernor hard invariants, and deterministic SDK parity.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    status: sptStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: isco2423GovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "status", mapsTo: "status" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const occupationUnit = defineObject({
-  apiName: "OccupationUnit",
-  displayName: "Occupation Unit",
-  pluralDisplayName: "Occupation Units",
-  description:
-    "Verified ISCO-08 2423 occupation blueprint identity derived from blueprint.edn and checked against repository source naming.",
-  primaryKeyPropertyApiName: "unitId",
-  titlePropertyApiName: "occupationTitle",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    unitId: str(),
-    sourceName: str(),
-    iscoCode: str(),
-    occupationTitle: str(),
-    classificationLabel: str(),
-    domain: str(),
-    governorName: str(),
-    license: str(),
-    roboticsEnabled: bool(),
-    blueprintSha256: str(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    verifiedAt: ts(),
-  },
-});
-
-export const careerAdvisoryCase = defineObject({
+export const objCareerAdvisoryCase = defineObject({
   apiName: "CareerAdvisoryCase",
   displayName: "Career Advisory Case",
   pluralDisplayName: "Career Advisory Cases",
-  description:
-    "Governed CareersAdvisor -> CareersGovernor case enforcing HARD invariants (registered client, :propose-only effect, registered candidate/vacancy, recorded candidate consent, and deterministic skills-subset inclusion).",
-  primaryKeyPropertyApiName: "caseId",
-  titlePropertyApiName: "summary",
+  description: "A single career-guidance engagement for a candidate, tracked through the langgraph StateGraph pipeline (intake → advise → govern → decide → commit/hold).",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    caseId: str(),
-    unitId: str(),
-    summary: str(),
-    opKind: str(),
-    effectKind: str(),
-    clientRegistered: bool(),
-    candidateRegistered: bool(),
-    vacancyRegistered: bool(),
-    candidateConsentRecorded: bool(),
-    skillsSubsetSatisfied: bool(),
-    confidenceBps: int(),
-    governorVerdict: str(),
-    hardViolationCount: int(),
-    requiresHumanSignoff: bool(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    evaluatedAt: ts(),
+    entityId: str(),
+    candidateRef: str(),
+    iscoCode: str(),
+    consentRecorded: bool(),
+    pipelineStage: str(),
+    openedAt: ts(),
+    lastUpdated: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-export const physicsSpecGate = defineObject({
+export const objOccupationUnit = defineObject({
+  apiName: "OccupationUnit",
+  displayName: "Occupation Unit",
+  pluralDisplayName: "Occupation Units",
+  description: "A registered ISCO-08 occupation unit with metadata, wave classification, and labour-exchange lane assignment.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    iscoCode: str(),
+    occupationTitle: str(),
+    occupationTitleJa: str(),
+    waveClassification: str(),
+    labourExchangeLane: str(),
+    registeredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objPhysicsSpecGate = defineObject({
   apiName: "PhysicsSpecGate",
   displayName: "Physics Spec Gate",
   pluralDisplayName: "Physics Spec Gates",
-  description:
-    "Physical-AI specification case declared in physics.edn (manipulator torque or AMR onboarding-kit delivery cycle-time boundary).",
-  primaryKeyPropertyApiName: "gateId",
-  titlePropertyApiName: "caseKey",
+  description: "A governance gate that validates physics-spec compliance before an advisory case may proceed to execution.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    gateId: str(),
-    unitId: str(),
-    schemaVersion: str(),
-    caseKey: str(),
-    kind: str(),
-    sweepParam: str(),
-    sweepCount: int(),
-    quantity: str(),
-    limitMaxBasis: str(),
-    boundaryValid: bool(),
-    physicsSha256: str(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    verifiedAt: ts(),
+    entityId: str(),
+    specVersion: str(),
+    gateVerdict: str(),
+    checkedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-export const consoleRenderSnapshot = defineObject({
-  apiName: "ConsoleRenderSnapshot",
-  displayName: "Console Render Snapshot",
-  pluralDisplayName: "Console Render Snapshots",
-  description:
-    "Plain-text structured snapshot extracted from docs/samples/operator-console.html with zero raw HTML passthrough.",
-  primaryKeyPropertyApiName: "snapshotId",
-  titlePropertyApiName: "consoleTitle",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    snapshotId: str(),
-    unitId: str(),
-    consoleTitle: str(),
-    sectionCount: int(),
-    tableCount: int(),
-    sampleSha256: str(),
-    noRawHtmlVerified: bool(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    verifiedAt: ts(),
-  },
-});
-
-export const appReleaseBuild = defineObject({
+export const objAppReleaseBuild = defineObject({
   apiName: "AppReleaseBuild",
   displayName: "App Release Build",
   pluralDisplayName: "App Release Builds",
-  description:
-    "Headless verification and static release receipt across local-node24 (21mbp) and awai-vm-linux recording deterministic SDK SHA-256, zero-.sh/.mjs hygiene, and app/dist/release.json pin counts.",
-  primaryKeyPropertyApiName: "releaseId",
-  titlePropertyApiName: "appId",
+  description: "A recorded release build artifact for the Tauri v3 application, with provenance and CI traceability.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    releaseId: str(),
-    unitId: str(),
-    appId: str(),
-    appVersion: str(),
-    runtimeProfile: str(),
-    executionPlane: str(),
-    sourceCommit: str(),
-    sdkTreeSha256: str(),
-    sdkSha256: str(),
-    pinnedFileCount: int(),
-    pinnedSourceCount: int(),
-    shellScriptCount: int(),
-    mjsFileCount: int(),
-    hygieneClean: bool(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    verifiedAt: ts(),
+    entityId: str(),
+    buildVersion: str(),
+    targetPlatform: str(),
+    ciRunId: str(),
+    artifactDigest: str(),
+    builtAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-export const unitAdvisoryCasesLink = defineLink({
-  apiName: "unit-advisory-cases",
+export const objConsoleRenderSnapshot = defineObject({
+  apiName: "ConsoleRenderSnapshot",
+  displayName: "Console Render Snapshot",
+  pluralDisplayName: "Console Render Snapshots",
+  description: "A captured snapshot of the operator console UI state for audit and regression tracking.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    snapshotDigest: str(),
+    renderEngine: str(),
+    viewportWidth: int(),
+    viewportHeight: int(),
+    capturedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objCandidateProfile = defineObject({
+  apiName: "CandidateProfile",
+  displayName: "Candidate Profile",
+  pluralDisplayName: "Candidate Profiles",
+  description: "A registered candidate profile with consent status, skills inventory, and placement readiness.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    displayAlias: str(),
+    consentGranted: bool(),
+    consentTimestamp: ts(),
+    skillsScore: dbl(),
+    placementReady: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkAdvisoryCaseOccupationUnit = defineLink({
+  apiName: "advisoryCaseOccupationUnit",
   one: {
-    object: occupationUnit,
+    object: objCareerAdvisoryCase,
+    metadata: {
+      apiName: "occupationUnit",
+      displayName: "occupationUnit",
+      pluralDisplayName: "occupationUnit",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objOccupationUnit,
     metadata: {
       apiName: "advisoryCases",
-      displayName: "Career Advisory Case",
-      pluralDisplayName: "Career Advisory Cases",
+      displayName: "advisoryCases",
+      pluralDisplayName: "advisoryCases",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkAdvisoryCaseCandidateProfile = defineLink({
+  apiName: "advisoryCaseCandidateProfile",
+  one: {
+    object: objCareerAdvisoryCase,
+    metadata: {
+      apiName: "candidateProfile",
+      displayName: "candidateProfile",
+      pluralDisplayName: "candidateProfile",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: careerAdvisoryCase,
+    object: objCandidateProfile,
     metadata: {
-      apiName: "occupationUnit",
-      displayName: "Occupation Unit",
-      pluralDisplayName: "Occupation Units",
+      apiName: "advisoryCases",
+      displayName: "advisoryCases",
+      pluralDisplayName: "advisoryCases",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "unitId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const unitPhysicsGatesLink = defineLink({
-  apiName: "unit-physics-gates",
+export const linkPhysicsSpecGateAdvisoryCase = defineLink({
+  apiName: "physicsSpecGateAdvisoryCase",
   one: {
-    object: occupationUnit,
+    object: objPhysicsSpecGate,
+    metadata: {
+      apiName: "advisoryCase",
+      displayName: "advisoryCase",
+      pluralDisplayName: "advisoryCase",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCareerAdvisoryCase,
     metadata: {
       apiName: "physicsSpecGates",
-      displayName: "Physics Spec Gate",
-      pluralDisplayName: "Physics Spec Gates",
+      displayName: "physicsSpecGates",
+      pluralDisplayName: "physicsSpecGates",
       visibility: "NORMAL",
     },
   },
-  toMany: {
-    object: physicsSpecGate,
-    metadata: {
-      apiName: "occupationUnit",
-      displayName: "Occupation Unit",
-      pluralDisplayName: "Occupation Units",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "unitId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const unitConsoleSnapshotsLink = defineLink({
-  apiName: "unit-console-snapshots",
+export const linkAppReleaseBuildConsoleSnapshot = defineLink({
+  apiName: "appReleaseBuildConsoleSnapshot",
   one: {
-    object: occupationUnit,
+    object: objAppReleaseBuild,
     metadata: {
       apiName: "consoleSnapshots",
-      displayName: "Console Render Snapshot",
-      pluralDisplayName: "Console Render Snapshots",
+      displayName: "consoleSnapshots",
+      pluralDisplayName: "consoleSnapshots",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: consoleRenderSnapshot,
+    object: objConsoleRenderSnapshot,
     metadata: {
-      apiName: "occupationUnit",
-      displayName: "Occupation Unit",
-      pluralDisplayName: "Occupation Units",
+      apiName: "appReleaseBuild",
+      displayName: "appReleaseBuild",
+      pluralDisplayName: "appReleaseBuild",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "unitId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const unitReleaseBuildsLink = defineLink({
-  apiName: "unit-release-builds",
+export const linkCandidateProfileOccupationUnit = defineLink({
+  apiName: "candidateProfileOccupationUnit",
   one: {
-    object: occupationUnit,
+    object: objCandidateProfile,
     metadata: {
-      apiName: "releaseBuilds",
-      displayName: "App Release Build",
-      pluralDisplayName: "App Release Builds",
+      apiName: "occupationUnits",
+      displayName: "occupationUnits",
+      pluralDisplayName: "occupationUnits",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: appReleaseBuild,
+    object: objOccupationUnit,
     metadata: {
-      apiName: "occupationUnit",
-      displayName: "Occupation Unit",
-      pluralDisplayName: "Occupation Units",
+      apiName: "candidateProfiles",
+      displayName: "candidateProfiles",
+      pluralDisplayName: "candidateProfiles",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "unitId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const registerOccupationUnit = defineCreateObjectAction({
-  objectType: occupationUnit,
-  apiName: "register-occupation-unit",
-  displayName: "Register Occupation Unit",
-  description:
-    "Verify and register the ISCO-08 2423 OccupationUnit identity derived from blueprint.edn under ADR-2608130100 & ADR-0093.",
-  primaryKeyOption: "userInput",
-  parameterConfiguration: {
-    unitId: requiredStr(),
-    sourceName: requiredStr(),
-    iscoCode: requiredStr(),
-    occupationTitle: requiredStr(),
-    classificationLabel: requiredStr(),
-    domain: requiredStr(),
-    governorName: requiredStr(),
-    license: requiredStr(),
-    roboticsEnabled: requiredBool(),
-    blueprintSha256: requiredStr(),
-    egressPermitted: requiredBool(),
-    dryRunVerified: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    status: requiredChoice(OPERATION_STATUSES),
-    verifiedAt: requiredTs(),
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "isco2423CareersPracticeToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "isco2423CareersPracticeGovernedRecords",
+      displayName: "isco2423CareersPracticeGovernedRecords",
+      pluralDisplayName: "isco2423CareersPracticeGovernedRecords",
+      visibility: "NORMAL",
+    },
   },
+  toMany: {
+    object: objCareerAdvisoryCase,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const recordCareerAdvisoryCase = defineCreateObjectAction({
-  objectType: careerAdvisoryCase,
+export const linkToCanonicalParent = defineLink({
+  apiName: "isco2423CareersPracticeToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "isco2423CareersPracticeDomainItems",
+      displayName: "isco2423CareersPracticeDomainItems",
+      pluralDisplayName: "isco2423CareersPracticeDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCareerAdvisoryCase,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionRecordCareerAdvisoryCase = defineCreateObjectAction({
+  objectType: objCareerAdvisoryCase,
   apiName: "record-career-advisory-case",
   displayName: "Record Career Advisory Case",
-  description:
-    "Evaluate and record a CareersAdvisor -> CareersGovernor case with fail-closed enforcement of consent, registered provenance, :propose-only effect, and deterministic skills inclusion.",
-  primaryKeyOption: "userInput",
+  description: "Opens a new career advisory case, enforcing the consent hard invariant before any referral can proceed.",
+  status: "active",
   parameterConfiguration: {
-    caseId: requiredStr(),
-    unitId: requiredStr(),
-    summary: requiredStr(),
-    opKind: requiredChoice(ADVISORY_OPS),
-    effectKind: requiredStr(),
-    clientRegistered: requiredBool(),
-    candidateRegistered: requiredBool(),
-    vacancyRegistered: requiredBool(),
-    candidateConsentRecorded: requiredBool(),
-    skillsSubsetSatisfied: requiredBool(),
-    confidenceBps: requiredInt(),
-    governorVerdict: requiredChoice(GOVERNOR_VERDICTS),
-    hardViolationCount: requiredInt(),
-    requiresHumanSignoff: requiredBool(),
-    egressPermitted: requiredBool(),
-    dryRunVerified: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    status: requiredChoice(OPERATION_STATUSES),
-    evaluatedAt: requiredTs(),
+    entityId: reqStr(),
+    candidateRef: reqStr(),
+    iscoCode: reqStr(),
+    consentRecorded: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-export const registerPhysicsSpecGate = defineCreateObjectAction({
-  objectType: physicsSpecGate,
-  apiName: "register-physics-spec-gate",
-  displayName: "Register Physics Spec Gate",
-  description:
-    "Verify and register a physical-AI specification case declared in physics.edn linked to its OccupationUnit.",
-  primaryKeyOption: "userInput",
+export const actionRegisterOccupationUnit = defineCreateObjectAction({
+  objectType: objOccupationUnit,
+  apiName: "register-occupation-unit",
+  displayName: "Register Occupation Unit",
+  description: "Registers a new ISCO-08 occupation unit with wave classification and labour-exchange lane assignment.",
+  status: "active",
   parameterConfiguration: {
-    gateId: requiredStr(),
-    unitId: requiredStr(),
-    schemaVersion: requiredStr(),
-    caseKey: requiredStr(),
-    kind: requiredChoice(PHYSICS_KINDS),
-    sweepParam: requiredStr(),
-    sweepCount: requiredInt(),
-    quantity: requiredStr(),
-    limitMaxBasis: requiredStr(),
-    boundaryValid: requiredBool(),
-    physicsSha256: requiredStr(),
-    egressPermitted: requiredBool(),
-    dryRunVerified: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    status: requiredChoice(OPERATION_STATUSES),
-    verifiedAt: requiredTs(),
+    entityId: reqStr(),
+    iscoCode: reqStr(),
+    occupationTitle: reqStr(),
+    occupationTitleJa: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-export const recordConsoleRenderSnapshot = defineCreateObjectAction({
-  objectType: consoleRenderSnapshot,
-  apiName: "record-console-render-snapshot",
-  displayName: "Record Console Render Snapshot",
-  description:
-    "Verify and register an operator-console sample extraction snapshot with plain-text DOM safety.",
-  primaryKeyOption: "userInput",
+export const actionRecordPhysicsSpecGate = defineCreateObjectAction({
+  objectType: objPhysicsSpecGate,
+  apiName: "record-physics-spec-gate",
+  displayName: "Record Physics Spec Gate",
+  description: "Records a physics-specification governance gate check, binding validation digest to execution mode.",
+  status: "active",
   parameterConfiguration: {
-    snapshotId: requiredStr(),
-    unitId: requiredStr(),
-    consoleTitle: requiredStr(),
-    sectionCount: requiredInt(),
-    tableCount: requiredInt(),
-    sampleSha256: requiredStr(),
-    noRawHtmlVerified: requiredBool(),
-    egressPermitted: requiredBool(),
-    dryRunVerified: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    status: requiredChoice(OPERATION_STATUSES),
-    verifiedAt: requiredTs(),
+    entityId: reqStr(),
+    specVersion: reqStr(),
+    gateVerdict: reqStr(),
+    checkedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-export const recordAppReleaseBuild = defineCreateObjectAction({
-  objectType: appReleaseBuild,
+export const actionRecordAppReleaseBuild = defineCreateObjectAction({
+  objectType: objAppReleaseBuild,
   apiName: "record-app-release-build",
   displayName: "Record App Release Build",
-  description:
-    "Record a headless local-node24 or awai-vm-linux verification and static app build receipt with deterministic SDK SHA-256 and zero-.sh/.mjs hygiene.",
-  primaryKeyOption: "userInput",
+  description: "Records a Tauri application release build with CI provenance and artifact digest.",
+  status: "active",
   parameterConfiguration: {
-    releaseId: requiredStr(),
-    unitId: requiredStr(),
-    appId: requiredStr(),
-    appVersion: requiredStr(),
-    runtimeProfile: requiredChoice(CLIENT_RUNTIME_PROFILES),
-    executionPlane: requiredChoice(EXECUTION_PLANES),
-    sourceCommit: requiredStr(),
-    sdkTreeSha256: requiredStr(),
-    sdkSha256: requiredStr(),
-    pinnedFileCount: requiredInt(),
-    pinnedSourceCount: requiredInt(),
-    shellScriptCount: requiredInt(),
-    mjsFileCount: requiredInt(),
-    hygieneClean: requiredBool(),
-    egressPermitted: requiredBool(),
-    dryRunVerified: requiredBool(),
-    executionMode: requiredChoice(EXECUTION_MODES),
-    validationDigest: requiredStr(),
-    status: requiredChoice(OPERATION_STATUSES),
-    verifiedAt: requiredTs(),
+    entityId: reqStr(),
+    buildVersion: reqStr(),
+    targetPlatform: reqStr(),
+    ciRunId: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRecordConsoleRenderSnapshot = defineCreateObjectAction({
+  objectType: objConsoleRenderSnapshot,
+  apiName: "record-console-render-snapshot",
+  displayName: "Record Console Render Snapshot",
+  description: "Captures an operator console render snapshot for audit trail and visual regression.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    snapshotDigest: reqStr(),
+    renderEngine: reqStr(),
+    viewportWidth: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRegisterCandidateProfile = defineCreateObjectAction({
+  objectType: objCandidateProfile,
+  apiName: "register-candidate-profile",
+  displayName: "Register Candidate Profile",
+  description: "Registers a new candidate profile with consent status and initial skills assessment.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    displayAlias: reqStr(),
+    consentGranted: reqBool(),
+    consentTimestamp: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });

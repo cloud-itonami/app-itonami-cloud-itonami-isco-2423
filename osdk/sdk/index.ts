@@ -2,18 +2,22 @@ export {
   recordAppReleaseBuild,
   recordCareerAdvisoryCase,
   recordConsoleRenderSnapshot,
+  recordPhysicsSpecGate,
+  registerCandidateProfile,
   registerOccupationUnit,
-  registerPhysicsSpecGate,
 } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
-export { Isco2423GovernedArtifact } from './ontology/interfaces.js';
+export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   AppReleaseBuild,
+  CandidateProfile,
   CareerAdvisoryCase,
   ConsoleRenderSnapshot,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   OccupationUnit,
   PhysicsSpecGate,
 } from './ontology/objects.js';

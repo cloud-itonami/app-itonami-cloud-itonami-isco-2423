@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { OccupationUnit } from './OccupationUnit.js';
+import type { AppReleaseBuild } from './AppReleaseBuild.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,37 +17,45 @@ import type {
 
 export namespace ConsoleRenderSnapshot {
   export type PropertyKeys =
-    | 'consoleTitle'
-    | 'dryRunVerified'
+    | 'canonicalTargetId'
+    | 'capturedAt'
+    | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'noRawHtmlVerified'
-    | 'sampleSha256'
-    | 'sectionCount'
-    | 'snapshotId'
-    | 'status'
-    | 'tableCount'
-    | 'unitId'
+    | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'renderEngine'
+    | 'repositoryAnchorId'
+    | 'snapshotDigest'
+    | 'updatedAt'
     | 'validationDigest'
-    | 'verifiedAt';
+    | 'viewportHeight'
+    | 'viewportWidth';
 
   export interface Links {
-    readonly occupationUnit: $SingleLinkAccessor<OccupationUnit>;
+    readonly appReleaseBuild: $SingleLinkAccessor<AppReleaseBuild>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConsoleTitle'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly consoleTitle: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DryRunVerified'
+     *   display name: 'CapturedAt'
      */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly capturedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -57,51 +65,51 @@ export namespace ConsoleRenderSnapshot {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NoRawHtmlVerified'
+     *   display name: 'GovernanceStatus'
      */
-    readonly noRawHtmlVerified: $PropType['boolean'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SampleSha256'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sampleSha256: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SectionCount'
+     *   display name: 'RenderEngine'
      */
-    readonly sectionCount: $PropType['integer'] | undefined;
+    readonly renderEngine: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SnapshotId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly snapshotId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'SnapshotDigest'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly snapshotDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TableCount'
+     *   display name: 'UpdatedAt'
      */
-    readonly tableCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'UnitId'
-     */
-    readonly unitId: $PropType['string'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -111,9 +119,15 @@ export namespace ConsoleRenderSnapshot {
     /**
      *   property status: active
      *
-     *   display name: 'VerifiedAt'
+     *   display name: 'ViewportHeight'
      */
-    readonly verifiedAt: $PropType['timestamp'] | undefined;
+    readonly viewportHeight: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ViewportWidth'
+     */
+    readonly viewportWidth: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -135,16 +149,16 @@ export interface ConsoleRenderSnapshot extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ConsoleRenderSnapshot';
-  primaryKeyApiName: 'snapshotId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ConsoleRenderSnapshot.ObjectSet;
     props: ConsoleRenderSnapshot.Props;
     linksType: ConsoleRenderSnapshot.Links;
     strictProps: ConsoleRenderSnapshot.StrictProps;
-    requiredProps: 'snapshotId';
+    requiredProps: 'entityId';
     apiName: 'ConsoleRenderSnapshot';
-    description: 'Plain-text structured snapshot extracted from docs/samples/operator-console.html with zero raw HTML passthrough.';
+    description: 'A captured snapshot of the operator console UI state for audit and regression tracking.';
     displayName: 'Console Render Snapshot';
     icon: {
       type: 'blueprint';
@@ -153,30 +167,36 @@ export interface ConsoleRenderSnapshot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      Isco2423GovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      Isco2423GovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      occupationUnit: $ObjectMetadata.Link<OccupationUnit, false>;
+      appReleaseBuild: $ObjectMetadata.Link<AppReleaseBuild, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'snapshotId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConsoleTitle'
+       *   display name: 'CanonicalTargetId'
        */
-      consoleTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DryRunVerified'
+       *   display name: 'CapturedAt'
        */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      capturedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,51 +206,51 @@ export interface ConsoleRenderSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NoRawHtmlVerified'
+       *   display name: 'GovernanceStatus'
        */
-      noRawHtmlVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SampleSha256'
+       *   display name: 'OntologyVerificationState'
        */
-      sampleSha256: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SectionCount'
+       *   display name: 'RenderEngine'
        */
-      sectionCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      renderEngine: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SnapshotId'
+       *   display name: 'RepositoryAnchorId'
        */
-      snapshotId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'SnapshotDigest'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      snapshotDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TableCount'
+       *   display name: 'UpdatedAt'
        */
-      tableCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'UnitId'
-       */
-      unitId: $PropertyDef<'string', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,13 +260,19 @@ export interface ConsoleRenderSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerifiedAt'
+       *   display name: 'ViewportHeight'
        */
-      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      viewportHeight: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ViewportWidth'
+       */
+      viewportWidth: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.ConsoleRenderSnapshot';
     status: 'ACTIVE';
-    titleProperty: 'consoleTitle';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +282,7 @@ export const ConsoleRenderSnapshot = {
   type: 'object',
   apiName: 'ConsoleRenderSnapshot',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'snapshotId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ConsoleRenderSnapshot',

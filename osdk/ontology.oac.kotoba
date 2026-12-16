@@ -1,0 +1,142 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2423
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.isco2423careerspractice.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2423")
+  (:iri-base "https://itonami.cloud/ns/isco-2423-careers-practice#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :isco-2423-careers-practice/CareerAdvisoryCase
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :isco-2423-careers-practice/entityId)
+    (:required [:isco-2423-careers-practice/entityId :isco-2423-careers-practice/candidateRef :isco-2423-careers-practice/iscoCode :isco-2423-careers-practice/consentRecorded :isco-2423-careers-practice/pipelineStage :isco-2423-careers-practice/openedAt :isco-2423-careers-practice/lastUpdated])
+    (:invariant "An advisory recommendation MUST NOT be emitted unless the candidate's consentRecorded property is true.")
+    (:meaning "StateGraph node responsible for initial candidate intake and advisory recommendation generation."))
+
+  (class :isco-2423-careers-practice/OccupationUnit
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :isco-2423-careers-practice/entityId)
+    (:required [:isco-2423-careers-practice/entityId :isco-2423-careers-practice/iscoCode :isco-2423-careers-practice/occupationTitle :isco-2423-careers-practice/occupationTitleJa :isco-2423-careers-practice/waveClassification :isco-2423-careers-practice/labourExchangeLane :isco-2423-careers-practice/registeredAt])
+    (:invariant "A human approver cannot override a missing consent; the only remedy is requesting consent from the candidate.")
+    (:meaning "StateGraph node that governs advisory decisions, enforcing physics-spec gates and human-approval interrupts."))
+
+  (class :isco-2423-careers-practice/PhysicsSpecGate
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :isco-2423-careers-practice/entityId)
+    (:required [:isco-2423-careers-practice/entityId :isco-2423-careers-practice/specVersion :isco-2423-careers-practice/gateVerdict :isco-2423-careers-practice/checkedAt])
+    (:invariant "The validationDigest must match between VALIDATE_ONLY and VALIDATE_AND_EXECUTE modes before the gate passes.")
+    (:meaning "Governance checkpoint validating that physics-specification compliance is met before execution proceeds."))
+
+  (class :isco-2423-careers-practice/AppReleaseBuild
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :isco-2423-careers-practice/entityId)
+    (:required [:isco-2423-careers-practice/entityId :isco-2423-careers-practice/buildVersion :isco-2423-careers-practice/targetPlatform :isco-2423-careers-practice/ciRunId :isco-2423-careers-practice/artifactDigest :isco-2423-careers-practice/builtAt])
+    (:invariant "Each occupation unit must carry a unique iscoCode; duplicate registrations are rejected.")
+    (:meaning "Authoritative registry of ISCO-08 occupation units with wave and lane classifications."))
+
+  (class :isco-2423-careers-practice/ConsoleRenderSnapshot
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :isco-2423-careers-practice/entityId)
+    (:required [:isco-2423-careers-practice/entityId :isco-2423-careers-practice/snapshotDigest :isco-2423-careers-practice/renderEngine :isco-2423-careers-practice/viewportWidth :isco-2423-careers-practice/viewportHeight :isco-2423-careers-practice/capturedAt])
+    (:invariant "Consent entries are append-only; revocation creates a new entry rather than mutating the original.")
+    (:meaning "Immutable audit ledger tracking candidate consent grants and revocations."))
+
+  (class :isco-2423-careers-practice/CandidateProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :isco-2423-careers-practice/entityId)
+    (:required [:isco-2423-careers-practice/entityId :isco-2423-careers-practice/displayAlias :isco-2423-careers-practice/consentGranted :isco-2423-careers-practice/consentTimestamp :isco-2423-careers-practice/skillsScore :isco-2423-careers-practice/placementReady])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A registered candidate profile with consent status, skills inventory, and placement readiness."))
+
+  (relation :isco-2423-careers-practice/advisoryCaseOccupationUnit
+    (:from :isco-2423-careers-practice/CareerAdvisoryCase)
+    (:to :isco-2423-careers-practice/OccupationUnit)
+    (:foreign-key :isco-2423-careers-practice/entityId))
+
+  (relation :isco-2423-careers-practice/advisoryCaseCandidateProfile
+    (:from :isco-2423-careers-practice/CareerAdvisoryCase)
+    (:to :isco-2423-careers-practice/CandidateProfile)
+    (:foreign-key :isco-2423-careers-practice/entityId))
+
+  (relation :isco-2423-careers-practice/physicsSpecGateAdvisoryCase
+    (:from :isco-2423-careers-practice/PhysicsSpecGate)
+    (:to :isco-2423-careers-practice/CareerAdvisoryCase)
+    (:foreign-key :isco-2423-careers-practice/entityId))
+
+  (relation :isco-2423-careers-practice/appReleaseBuildConsoleSnapshot
+    (:from :isco-2423-careers-practice/AppReleaseBuild)
+    (:to :isco-2423-careers-practice/ConsoleRenderSnapshot)
+    (:foreign-key :isco-2423-careers-practice/entityId))
+
+  (relation :isco-2423-careers-practice/candidateProfileOccupationUnit
+    (:from :isco-2423-careers-practice/CandidateProfile)
+    (:to :isco-2423-careers-practice/OccupationUnit)
+    (:foreign-key :isco-2423-careers-practice/entityId))
+
+  (cross-relation :isco-2423-careers-practice/isco2423CareersPracticeToRepositoryAnchor
+    (:from :isco-2423-careers-practice/CareerAdvisoryCase)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :isco-2423-careers-practice/repositoryAnchorId))
+
+  (cross-relation :isco-2423-careers-practice/isco2423CareersPracticeToCanonicalParent
+    (:from :isco-2423-careers-practice/CareerAdvisoryCase)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :isco-2423-careers-practice/canonicalTargetId))
+
+  (action :isco-2423-careers-practice/record-career-advisory-case
+    (:target :isco-2423-careers-practice/CareerAdvisoryCase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Opens a new career advisory case, enforcing the consent hard invariant before any referral can proceed."))
+
+  (action :isco-2423-careers-practice/register-occupation-unit
+    (:target :isco-2423-careers-practice/OccupationUnit)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new ISCO-08 occupation unit with wave classification and labour-exchange lane assignment."))
+
+  (action :isco-2423-careers-practice/record-physics-spec-gate
+    (:target :isco-2423-careers-practice/PhysicsSpecGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a physics-specification governance gate check, binding validation digest to execution mode."))
+
+  (action :isco-2423-careers-practice/record-app-release-build
+    (:target :isco-2423-careers-practice/AppReleaseBuild)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a Tauri application release build with CI provenance and artifact digest."))
+
+  (action :isco-2423-careers-practice/record-console-render-snapshot
+    (:target :isco-2423-careers-practice/ConsoleRenderSnapshot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Captures an operator console render snapshot for audit trail and visual regression."))
+
+  (action :isco-2423-careers-practice/register-candidate-profile
+    (:target :isco-2423-careers-practice/CandidateProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new candidate profile with consent status and initial skills assessment."))
+
+)

@@ -11,47 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordCareerAdvisoryCase {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    candidateConsentRecorded: {
-      displayName: 'CandidateConsentRecorded';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    candidateRegistered: {
-      displayName: 'CandidateRegistered';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    caseId: {
-      displayName: 'CaseId';
+    candidateRef: {
+      displayName: 'CandidateRef';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    clientRegistered: {
-      displayName: 'ClientRegistered';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    confidenceBps: {
-      displayName: 'ConfidenceBps';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    dryRunVerified: {
-      displayName: 'DryRunVerified';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    effectKind: {
-      displayName: 'EffectKind';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
+    };
+    consentRecorded: {
+      displayName: 'ConsentRecorded';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    createdAt: {
+      displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,11 +41,11 @@ export namespace recordCareerAdvisoryCase {
       nullable: false;
       type: 'boolean';
     };
-    evaluatedAt: {
-      displayName: 'EvaluatedAt';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -71,59 +53,53 @@ export namespace recordCareerAdvisoryCase {
       nullable: false;
       type: 'string';
     };
-    governorVerdict: {
-      displayName: 'GovernorVerdict';
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    hardViolationCount: {
-      displayName: 'HardViolationCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    opKind: {
-      displayName: 'OpKind';
+    iscoCode: {
+      displayName: 'IscoCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    requiresHumanSignoff: {
-      displayName: 'RequiresHumanSignoff';
+    lastUpdated: {
+      displayName: 'LastUpdated';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'timestamp';
     };
-    skillsSubsetSatisfied: {
-      displayName: 'SkillsSubsetSatisfied';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    status: {
-      displayName: 'Status';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    summary: {
-      displayName: 'Summary';
+    openedAt: {
+      displayName: 'OpenedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    pipelineStage: {
+      displayName: 'PipelineStage';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    unitId: {
-      displayName: 'UnitId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    vacancyRegistered: {
-      displayName: 'VacancyRegistered';
+    updatedAt: {
+      displayName: 'UpdatedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'timestamp';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -134,46 +110,38 @@ export namespace recordCareerAdvisoryCase {
   };
 
   /**
-   * Evaluate and record a CareersAdvisor -> CareersGovernor case with fail-closed enforcement of consent, registered provenance, :propose-only effect, and deterministic skills inclusion.
+   * Opens a new career advisory case, enforcing the consent hard invariant before any referral can proceed.
    */
   export interface Params {
-    readonly candidateConsentRecorded: ActionParam.PrimitiveType<'boolean'>;
+    readonly candidateRef: ActionParam.PrimitiveType<'string'>;
 
-    readonly candidateRegistered: ActionParam.PrimitiveType<'boolean'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly caseId: ActionParam.PrimitiveType<'string'>;
+    readonly consentRecorded: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly clientRegistered: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly confidenceBps: ActionParam.PrimitiveType<'integer'>;
-
-    readonly dryRunVerified: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly effectKind: ActionParam.PrimitiveType<'string'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly evaluatedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorVerdict: ActionParam.PrimitiveType<'string'>;
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hardViolationCount: ActionParam.PrimitiveType<'integer'>;
+    readonly iscoCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly opKind: ActionParam.PrimitiveType<'string'>;
+    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly requiresHumanSignoff: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly skillsSubsetSatisfied: ActionParam.PrimitiveType<'boolean'>;
+    readonly openedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly status: ActionParam.PrimitiveType<'string'>;
+    readonly pipelineStage?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly summary: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly unitId: ActionParam.PrimitiveType<'string'>;
-
-    readonly vacancyRegistered: ActionParam.PrimitiveType<'boolean'>;
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
@@ -181,7 +149,7 @@ export namespace recordCareerAdvisoryCase {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Evaluate and record a CareersAdvisor -> CareersGovernor case with fail-closed enforcement of consent, registered provenance, :propose-only effect, and deterministic skills inclusion.
+     * Opens a new career advisory case, enforcing the consent hard invariant before any referral can proceed.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordCareerAdvisoryCase.Params,
@@ -196,32 +164,33 @@ export namespace recordCareerAdvisoryCase {
 }
 
 /**
- * Evaluate and record a CareersAdvisor -> CareersGovernor case with fail-closed enforcement of consent, registered provenance, :propose-only effect, and deterministic skills inclusion.
- * @param {ActionParam.PrimitiveType<"boolean">} candidateConsentRecorded
- * @param {ActionParam.PrimitiveType<"boolean">} candidateRegistered
- * @param {ActionParam.PrimitiveType<"string">} caseId
- * @param {ActionParam.PrimitiveType<"boolean">} clientRegistered
- * @param {ActionParam.PrimitiveType<"integer">} confidenceBps
- * @param {ActionParam.PrimitiveType<"boolean">} dryRunVerified
- * @param {ActionParam.PrimitiveType<"string">} effectKind
+ * Opens a new career advisory case, enforcing the consent hard invariant before any referral can proceed.
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} candidateRef
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} consentRecorded
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"timestamp">} evaluatedAt
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} governorVerdict
- * @param {ActionParam.PrimitiveType<"integer">} hardViolationCount
- * @param {ActionParam.PrimitiveType<"string">} opKind
- * @param {ActionParam.PrimitiveType<"boolean">} requiresHumanSignoff
- * @param {ActionParam.PrimitiveType<"boolean">} skillsSubsetSatisfied
- * @param {ActionParam.PrimitiveType<"string">} status
- * @param {ActionParam.PrimitiveType<"string">} summary
- * @param {ActionParam.PrimitiveType<"string">} unitId
- * @param {ActionParam.PrimitiveType<"boolean">} vacancyRegistered
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} iscoCode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [openedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [pipelineStage]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordCareerAdvisoryCase extends ActionDefinition<recordCareerAdvisoryCase.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordCareerAdvisoryCase';
-    description: 'Evaluate and record a CareersAdvisor -> CareersGovernor case with fail-closed enforcement of consent, registered provenance, :propose-only effect, and deterministic skills inclusion.';
+    description: 'Opens a new career advisory case, enforcing the consent hard invariant before any referral can proceed.';
     displayName: 'Record Career Advisory Case';
     modifiedEntities: {
       CareerAdvisoryCase: {
