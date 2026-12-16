@@ -2,6 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { OccupationUnit } from './OccupationUnit.js';
+import type { CandidateProfile } from './CandidateProfile.js';
+import type { PhysicsSpecGate } from './PhysicsSpecGate.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,74 +21,56 @@ import type {
 
 export namespace CareerAdvisoryCase {
   export type PropertyKeys =
-    | 'candidateConsentRecorded'
-    | 'candidateRegistered'
-    | 'caseId'
-    | 'clientRegistered'
-    | 'confidenceBps'
-    | 'dryRunVerified'
-    | 'effectKind'
+    | 'candidateRef'
+    | 'canonicalTargetId'
+    | 'consentRecorded'
+    | 'createdAt'
     | 'egressPermitted'
-    | 'evaluatedAt'
+    | 'entityId'
     | 'executionMode'
-    | 'governorVerdict'
-    | 'hardViolationCount'
-    | 'opKind'
-    | 'requiresHumanSignoff'
-    | 'skillsSubsetSatisfied'
-    | 'status'
-    | 'summary'
-    | 'unitId'
-    | 'vacancyRegistered'
+    | 'governanceStatus'
+    | 'iscoCode'
+    | 'lastUpdated'
+    | 'ontologyVerificationState'
+    | 'openedAt'
+    | 'pipelineStage'
+    | 'repositoryAnchorId'
+    | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly occupationUnit: $SingleLinkAccessor<OccupationUnit>;
+    readonly candidateProfile: CandidateProfile.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly occupationUnit: OccupationUnit.ObjectSet;
+    readonly physicsSpecGates: $SingleLinkAccessor<PhysicsSpecGate>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CandidateConsentRecorded'
+     *   display name: 'CandidateRef'
      */
-    readonly candidateConsentRecorded: $PropType['boolean'] | undefined;
+    readonly candidateRef: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CandidateRegistered'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly candidateRegistered: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CaseId'
+     *   display name: 'ConsentRecorded'
      */
-    readonly caseId: $PropType['string'];
+    readonly consentRecorded: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ClientRegistered'
+     *   display name: 'CreatedAt'
      */
-    readonly clientRegistered: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConfidenceBps'
-     */
-    readonly confidenceBps: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DryRunVerified'
-     */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EffectKind'
-     */
-    readonly effectKind: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +80,9 @@ export namespace CareerAdvisoryCase {
     /**
      *   property status: active
      *
-     *   display name: 'EvaluatedAt'
+     *   display name: 'EntityId'
      */
-    readonly evaluatedAt: $PropType['timestamp'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -106,57 +92,51 @@ export namespace CareerAdvisoryCase {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorVerdict'
+     *   display name: 'GovernanceStatus'
      */
-    readonly governorVerdict: $PropType['string'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HardViolationCount'
+     *   display name: 'IscoCode'
      */
-    readonly hardViolationCount: $PropType['integer'] | undefined;
+    readonly iscoCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OpKind'
+     *   display name: 'LastUpdated'
      */
-    readonly opKind: $PropType['string'] | undefined;
+    readonly lastUpdated: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresHumanSignoff'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly requiresHumanSignoff: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SkillsSubsetSatisfied'
+     *   display name: 'OpenedAt'
      */
-    readonly skillsSubsetSatisfied: $PropType['boolean'] | undefined;
+    readonly openedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'PipelineStage'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly pipelineStage: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Summary'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly summary: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitId'
+     *   display name: 'UpdatedAt'
      */
-    readonly unitId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VacancyRegistered'
-     */
-    readonly vacancyRegistered: $PropType['boolean'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -184,16 +164,16 @@ export interface CareerAdvisoryCase extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CareerAdvisoryCase';
-  primaryKeyApiName: 'caseId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CareerAdvisoryCase.ObjectSet;
     props: CareerAdvisoryCase.Props;
     linksType: CareerAdvisoryCase.Links;
     strictProps: CareerAdvisoryCase.StrictProps;
-    requiredProps: 'caseId';
+    requiredProps: 'entityId';
     apiName: 'CareerAdvisoryCase';
-    description: 'Governed CareersAdvisor -> CareersGovernor case enforcing HARD invariants (registered client, :propose-only effect, registered candidate/vacancy, recorded candidate consent, and deterministic skills-subset inclusion).';
+    description: 'A single career-guidance engagement for a candidate, tracked through the langgraph StateGraph pipeline (intake → advise → govern → decide → commit/hold).';
     displayName: 'Career Advisory Case';
     icon: {
       type: 'blueprint';
@@ -202,60 +182,46 @@ export interface CareerAdvisoryCase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      Isco2423GovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      Isco2423GovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      occupationUnit: $ObjectMetadata.Link<OccupationUnit, false>;
+      candidateProfile: $ObjectMetadata.Link<CandidateProfile, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      occupationUnit: $ObjectMetadata.Link<OccupationUnit, true>;
+      physicsSpecGates: $ObjectMetadata.Link<PhysicsSpecGate, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'caseId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CandidateConsentRecorded'
+       *   display name: 'CandidateRef'
        */
-      candidateConsentRecorded: $PropertyDef<'boolean', 'nullable', 'single'>;
+      candidateRef: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CandidateRegistered'
+       *   display name: 'CanonicalTargetId'
        */
-      candidateRegistered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CaseId'
+       *   display name: 'ConsentRecorded'
        */
-      caseId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      consentRecorded: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ClientRegistered'
+       *   display name: 'CreatedAt'
        */
-      clientRegistered: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConfidenceBps'
-       */
-      confidenceBps: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DryRunVerified'
-       */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EffectKind'
-       */
-      effectKind: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -265,9 +231,9 @@ export interface CareerAdvisoryCase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EvaluatedAt'
+       *   display name: 'EntityId'
        */
-      evaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -277,57 +243,51 @@ export interface CareerAdvisoryCase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorVerdict'
+       *   display name: 'GovernanceStatus'
        */
-      governorVerdict: $PropertyDef<'string', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HardViolationCount'
+       *   display name: 'IscoCode'
        */
-      hardViolationCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      iscoCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OpKind'
+       *   display name: 'LastUpdated'
        */
-      opKind: $PropertyDef<'string', 'nullable', 'single'>;
+      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresHumanSignoff'
+       *   display name: 'OntologyVerificationState'
        */
-      requiresHumanSignoff: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SkillsSubsetSatisfied'
+       *   display name: 'OpenedAt'
        */
-      skillsSubsetSatisfied: $PropertyDef<'boolean', 'nullable', 'single'>;
+      openedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'PipelineStage'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      pipelineStage: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Summary'
+       *   display name: 'RepositoryAnchorId'
        */
-      summary: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitId'
+       *   display name: 'UpdatedAt'
        */
-      unitId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VacancyRegistered'
-       */
-      vacancyRegistered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -337,7 +297,7 @@ export interface CareerAdvisoryCase extends $ObjectTypeDefinition {
     };
     rid: 'ri.CareerAdvisoryCase';
     status: 'ACTIVE';
-    titleProperty: 'summary';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -347,7 +307,7 @@ export const CareerAdvisoryCase = {
   type: 'object',
   apiName: 'CareerAdvisoryCase',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'caseId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CareerAdvisoryCase',

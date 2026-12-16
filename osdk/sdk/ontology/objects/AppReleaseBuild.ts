@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { OccupationUnit } from './OccupationUnit.js';
+import type { ConsoleRenderSnapshot } from './ConsoleRenderSnapshot.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,50 +17,63 @@ import type {
 
 export namespace AppReleaseBuild {
   export type PropertyKeys =
-    | 'appId'
-    | 'appVersion'
-    | 'dryRunVerified'
+    | 'artifactDigest'
+    | 'buildVersion'
+    | 'builtAt'
+    | 'canonicalTargetId'
+    | 'ciRunId'
+    | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'executionPlane'
-    | 'hygieneClean'
-    | 'mjsFileCount'
-    | 'pinnedFileCount'
-    | 'pinnedSourceCount'
-    | 'releaseId'
-    | 'runtimeProfile'
-    | 'sdkSha256'
-    | 'sdkTreeSha256'
-    | 'shellScriptCount'
-    | 'sourceCommit'
-    | 'status'
-    | 'unitId'
-    | 'validationDigest'
-    | 'verifiedAt';
+    | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetPlatform'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly occupationUnit: $SingleLinkAccessor<OccupationUnit>;
+    readonly consoleSnapshots: ConsoleRenderSnapshot.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AppId'
+     *   display name: 'ArtifactDigest'
      */
-    readonly appId: $PropType['string'] | undefined;
+    readonly artifactDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AppVersion'
+     *   display name: 'BuildVersion'
      */
-    readonly appVersion: $PropType['string'] | undefined;
+    readonly buildVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DryRunVerified'
+     *   display name: 'BuiltAt'
      */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly builtAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CiRunId'
+     */
+    readonly ciRunId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -70,99 +83,51 @@ export namespace AppReleaseBuild {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionPlane'
+     *   display name: 'GovernanceStatus'
      */
-    readonly executionPlane: $PropType['string'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HygieneClean'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hygieneClean: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MjsFileCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly mjsFileCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PinnedFileCount'
+     *   display name: 'TargetPlatform'
      */
-    readonly pinnedFileCount: $PropType['integer'] | undefined;
+    readonly targetPlatform: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PinnedSourceCount'
+     *   display name: 'UpdatedAt'
      */
-    readonly pinnedSourceCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ReleaseId'
-     */
-    readonly releaseId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'RuntimeProfile'
-     */
-    readonly runtimeProfile: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SdkSha256'
-     */
-    readonly sdkSha256: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SdkTreeSha256'
-     */
-    readonly sdkTreeSha256: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ShellScriptCount'
-     */
-    readonly shellScriptCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SourceCommit'
-     */
-    readonly sourceCommit: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Status'
-     */
-    readonly status: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'UnitId'
-     */
-    readonly unitId: $PropType['string'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerifiedAt'
-     */
-    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -184,16 +149,16 @@ export interface AppReleaseBuild extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'AppReleaseBuild';
-  primaryKeyApiName: 'releaseId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: AppReleaseBuild.ObjectSet;
     props: AppReleaseBuild.Props;
     linksType: AppReleaseBuild.Links;
     strictProps: AppReleaseBuild.StrictProps;
-    requiredProps: 'releaseId';
+    requiredProps: 'entityId';
     apiName: 'AppReleaseBuild';
-    description: 'Headless verification and static release receipt across local-node24 (21mbp) and awai-vm-linux recording deterministic SDK SHA-256, zero-.sh/.mjs hygiene, and app/dist/release.json pin counts.';
+    description: 'A recorded release build artifact for the Tauri v3 application, with provenance and CI traceability.';
     displayName: 'App Release Build';
     icon: {
       type: 'blueprint';
@@ -202,36 +167,54 @@ export interface AppReleaseBuild extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      Isco2423GovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      Isco2423GovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      occupationUnit: $ObjectMetadata.Link<OccupationUnit, false>;
+      consoleSnapshots: $ObjectMetadata.Link<ConsoleRenderSnapshot, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'releaseId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AppId'
+       *   display name: 'ArtifactDigest'
        */
-      appId: $PropertyDef<'string', 'nullable', 'single'>;
+      artifactDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AppVersion'
+       *   display name: 'BuildVersion'
        */
-      appVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      buildVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DryRunVerified'
+       *   display name: 'BuiltAt'
        */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      builtAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CiRunId'
+       */
+      ciRunId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -241,103 +224,55 @@ export interface AppReleaseBuild extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionPlane'
+       *   display name: 'GovernanceStatus'
        */
-      executionPlane: $PropertyDef<'string', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HygieneClean'
+       *   display name: 'OntologyVerificationState'
        */
-      hygieneClean: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MjsFileCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      mjsFileCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PinnedFileCount'
+       *   display name: 'TargetPlatform'
        */
-      pinnedFileCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetPlatform: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PinnedSourceCount'
+       *   display name: 'UpdatedAt'
        */
-      pinnedSourceCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ReleaseId'
-       */
-      releaseId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RuntimeProfile'
-       */
-      runtimeProfile: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SdkSha256'
-       */
-      sdkSha256: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SdkTreeSha256'
-       */
-      sdkTreeSha256: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ShellScriptCount'
-       */
-      shellScriptCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SourceCommit'
-       */
-      sourceCommit: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Status'
-       */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'UnitId'
-       */
-      unitId: $PropertyDef<'string', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerifiedAt'
-       */
-      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.AppReleaseBuild';
     status: 'ACTIVE';
-    titleProperty: 'appId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -347,7 +282,7 @@ export const AppReleaseBuild = {
   type: 'object',
   apiName: 'AppReleaseBuild',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'releaseId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.AppReleaseBuild',

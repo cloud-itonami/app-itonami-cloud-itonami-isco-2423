@@ -2,9 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CareerAdvisoryCase } from './CareerAdvisoryCase.js';
-import type { PhysicsSpecGate } from './PhysicsSpecGate.js';
-import type { ConsoleRenderSnapshot } from './ConsoleRenderSnapshot.js';
-import type { AppReleaseBuild } from './AppReleaseBuild.js';
+import type { CandidateProfile } from './CandidateProfile.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,55 +18,41 @@ import type {
 
 export namespace OccupationUnit {
   export type PropertyKeys =
-    | 'blueprintSha256'
-    | 'classificationLabel'
-    | 'domain'
-    | 'dryRunVerified'
+    | 'canonicalTargetId'
+    | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'governorName'
+    | 'governanceStatus'
     | 'iscoCode'
-    | 'license'
+    | 'labourExchangeLane'
     | 'occupationTitle'
-    | 'roboticsEnabled'
-    | 'sourceName'
-    | 'status'
-    | 'unitId'
+    | 'occupationTitleJa'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
+    | 'updatedAt'
     | 'validationDigest'
-    | 'verifiedAt';
+    | 'waveClassification';
 
   export interface Links {
-    readonly advisoryCases: CareerAdvisoryCase.ObjectSet;
-    readonly consoleSnapshots: ConsoleRenderSnapshot.ObjectSet;
-    readonly physicsSpecGates: PhysicsSpecGate.ObjectSet;
-    readonly releaseBuilds: AppReleaseBuild.ObjectSet;
+    readonly advisoryCases: $SingleLinkAccessor<CareerAdvisoryCase>;
+    readonly candidateProfiles: $SingleLinkAccessor<CandidateProfile>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BlueprintSha256'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly blueprintSha256: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ClassificationLabel'
+     *   display name: 'CreatedAt'
      */
-    readonly classificationLabel: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Domain'
-     */
-    readonly domain: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DryRunVerified'
-     */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -78,15 +62,21 @@ export namespace OccupationUnit {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GovernorName'
+     *   display name: 'GovernanceStatus'
      */
-    readonly governorName: $PropType['string'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,9 +86,9 @@ export namespace OccupationUnit {
     /**
      *   property status: active
      *
-     *   display name: 'License'
+     *   display name: 'LabourExchangeLane'
      */
-    readonly license: $PropType['string'] | undefined;
+    readonly labourExchangeLane: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -108,27 +98,33 @@ export namespace OccupationUnit {
     /**
      *   property status: active
      *
-     *   display name: 'RoboticsEnabled'
+     *   display name: 'OccupationTitleJa'
      */
-    readonly roboticsEnabled: $PropType['boolean'] | undefined;
+    readonly occupationTitleJa: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourceName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RegisteredAt'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly registeredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly unitId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -138,9 +134,9 @@ export namespace OccupationUnit {
     /**
      *   property status: active
      *
-     *   display name: 'VerifiedAt'
+     *   display name: 'WaveClassification'
      */
-    readonly verifiedAt: $PropType['timestamp'] | undefined;
+    readonly waveClassification: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -162,16 +158,16 @@ export interface OccupationUnit extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'OccupationUnit';
-  primaryKeyApiName: 'unitId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: OccupationUnit.ObjectSet;
     props: OccupationUnit.Props;
     linksType: OccupationUnit.Links;
     strictProps: OccupationUnit.StrictProps;
-    requiredProps: 'unitId';
+    requiredProps: 'entityId';
     apiName: 'OccupationUnit';
-    description: 'Verified ISCO-08 2423 occupation blueprint identity derived from blueprint.edn and checked against repository source naming.';
+    description: 'A registered ISCO-08 occupation unit with metadata, wave classification, and labour-exchange lane assignment.';
     displayName: 'Occupation Unit';
     icon: {
       type: 'blueprint';
@@ -180,45 +176,31 @@ export interface OccupationUnit extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      Isco2423GovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      Isco2423GovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      advisoryCases: $ObjectMetadata.Link<CareerAdvisoryCase, true>;
-      consoleSnapshots: $ObjectMetadata.Link<ConsoleRenderSnapshot, true>;
-      physicsSpecGates: $ObjectMetadata.Link<PhysicsSpecGate, true>;
-      releaseBuilds: $ObjectMetadata.Link<AppReleaseBuild, true>;
+      advisoryCases: $ObjectMetadata.Link<CareerAdvisoryCase, false>;
+      candidateProfiles: $ObjectMetadata.Link<CandidateProfile, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'unitId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BlueprintSha256'
+       *   display name: 'CanonicalTargetId'
        */
-      blueprintSha256: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ClassificationLabel'
+       *   display name: 'CreatedAt'
        */
-      classificationLabel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Domain'
-       */
-      domain: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DryRunVerified'
-       */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,15 +210,21 @@ export interface OccupationUnit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GovernorName'
+       *   display name: 'GovernanceStatus'
        */
-      governorName: $PropertyDef<'string', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,9 +234,9 @@ export interface OccupationUnit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'License'
+       *   display name: 'LabourExchangeLane'
        */
-      license: $PropertyDef<'string', 'nullable', 'single'>;
+      labourExchangeLane: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -258,27 +246,33 @@ export interface OccupationUnit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RoboticsEnabled'
+       *   display name: 'OccupationTitleJa'
        */
-      roboticsEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      occupationTitleJa: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceName'
+       *   display name: 'OntologyVerificationState'
        */
-      sourceName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RegisteredAt'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitId'
+       *   display name: 'RepositoryAnchorId'
        */
-      unitId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -288,13 +282,13 @@ export interface OccupationUnit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerifiedAt'
+       *   display name: 'WaveClassification'
        */
-      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      waveClassification: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.OccupationUnit';
     status: 'ACTIVE';
-    titleProperty: 'occupationTitle';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -304,7 +298,7 @@ export const OccupationUnit = {
   type: 'object',
   apiName: 'OccupationUnit',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'unitId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.OccupationUnit',

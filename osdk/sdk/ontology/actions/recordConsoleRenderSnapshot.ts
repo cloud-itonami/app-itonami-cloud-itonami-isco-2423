@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordConsoleRenderSnapshot {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    consoleTitle: {
-      displayName: 'ConsoleTitle';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    dryRunVerified: {
-      displayName: 'DryRunVerified';
+    capturedAt: {
+      displayName: 'CapturedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    createdAt: {
+      displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -29,53 +35,53 @@ export namespace recordConsoleRenderSnapshot {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    noRawHtmlVerified: {
-      displayName: 'NoRawHtmlVerified';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    sampleSha256: {
-      displayName: 'SampleSha256';
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    sectionCount: {
-      displayName: 'SectionCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
-    snapshotId: {
-      displayName: 'SnapshotId';
+    renderEngine: {
+      displayName: 'RenderEngine';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    status: {
-      displayName: 'Status';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    snapshotDigest: {
+      displayName: 'SnapshotDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    tableCount: {
-      displayName: 'TableCount';
+    updatedAt: {
+      displayName: 'UpdatedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    unitId: {
-      displayName: 'UnitId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'timestamp';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -83,49 +89,59 @@ export namespace recordConsoleRenderSnapshot {
       nullable: false;
       type: 'string';
     };
-    verifiedAt: {
-      displayName: 'VerifiedAt';
+    viewportHeight: {
+      displayName: 'ViewportHeight';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    viewportWidth: {
+      displayName: 'ViewportWidth';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'integer';
     };
   };
 
   /**
-   * Verify and register an operator-console sample extraction snapshot with plain-text DOM safety.
+   * Captures an operator console render snapshot for audit trail and visual regression.
    */
   export interface Params {
-    readonly consoleTitle: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly dryRunVerified: ActionParam.PrimitiveType<'boolean'>;
+    readonly capturedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly noRawHtmlVerified: ActionParam.PrimitiveType<'boolean'>;
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly sampleSha256: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sectionCount: ActionParam.PrimitiveType<'integer'>;
+    readonly renderEngine: ActionParam.PrimitiveType<'string'>;
 
-    readonly snapshotId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly status: ActionParam.PrimitiveType<'string'>;
+    readonly snapshotDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly tableCount: ActionParam.PrimitiveType<'integer'>;
-
-    readonly unitId: ActionParam.PrimitiveType<'string'>;
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly verifiedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly viewportHeight?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly viewportWidth: ActionParam.PrimitiveType<'integer'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Verify and register an operator-console sample extraction snapshot with plain-text DOM safety.
+     * Captures an operator console render snapshot for audit trail and visual regression.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordConsoleRenderSnapshot.Params,
@@ -140,25 +156,32 @@ export namespace recordConsoleRenderSnapshot {
 }
 
 /**
- * Verify and register an operator-console sample extraction snapshot with plain-text DOM safety.
- * @param {ActionParam.PrimitiveType<"string">} consoleTitle
- * @param {ActionParam.PrimitiveType<"boolean">} dryRunVerified
+ * Captures an operator console render snapshot for audit trail and visual regression.
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [capturedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"boolean">} noRawHtmlVerified
- * @param {ActionParam.PrimitiveType<"string">} sampleSha256
- * @param {ActionParam.PrimitiveType<"integer">} sectionCount
- * @param {ActionParam.PrimitiveType<"string">} snapshotId
- * @param {ActionParam.PrimitiveType<"string">} status
- * @param {ActionParam.PrimitiveType<"integer">} tableCount
- * @param {ActionParam.PrimitiveType<"string">} unitId
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} renderEngine
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} snapshotDigest
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"timestamp">} verifiedAt
+ * @param {ActionParam.PrimitiveType<"integer">} [viewportHeight]
+ * @param {ActionParam.PrimitiveType<"integer">} viewportWidth
  */
 export interface recordConsoleRenderSnapshot extends ActionDefinition<recordConsoleRenderSnapshot.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordConsoleRenderSnapshot';
-    description: 'Verify and register an operator-console sample extraction snapshot with plain-text DOM safety.';
+    description: 'Captures an operator console render snapshot for audit trail and visual regression.';
     displayName: 'Record Console Render Snapshot';
     modifiedEntities: {
       ConsoleRenderSnapshot: {

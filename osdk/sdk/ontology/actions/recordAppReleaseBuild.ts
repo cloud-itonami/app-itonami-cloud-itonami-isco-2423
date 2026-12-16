@@ -11,23 +11,41 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordAppReleaseBuild {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    appId: {
-      displayName: 'AppId';
+    artifactDigest: {
+      displayName: 'ArtifactDigest';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    buildVersion: {
+      displayName: 'BuildVersion';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    appVersion: {
-      displayName: 'AppVersion';
+    builtAt: {
+      displayName: 'BuiltAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ciRunId: {
+      displayName: 'CiRunId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    dryRunVerified: {
-      displayName: 'DryRunVerified';
+    createdAt: {
+      displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -35,89 +53,47 @@ export namespace recordAppReleaseBuild {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    executionPlane: {
-      displayName: 'ExecutionPlane';
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    hygieneClean: {
-      displayName: 'HygieneClean';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'string';
     };
-    mjsFileCount: {
-      displayName: 'MjsFileCount';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
-    pinnedFileCount: {
-      displayName: 'PinnedFileCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    pinnedSourceCount: {
-      displayName: 'PinnedSourceCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    releaseId: {
-      displayName: 'ReleaseId';
+    targetPlatform: {
+      displayName: 'TargetPlatform';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    runtimeProfile: {
-      displayName: 'RuntimeProfile';
+    updatedAt: {
+      displayName: 'UpdatedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    sdkSha256: {
-      displayName: 'SdkSha256';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    sdkTreeSha256: {
-      displayName: 'SdkTreeSha256';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    shellScriptCount: {
-      displayName: 'ShellScriptCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    sourceCommit: {
-      displayName: 'SourceCommit';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    status: {
-      displayName: 'Status';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    unitId: {
-      displayName: 'UnitId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'timestamp';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -125,63 +101,47 @@ export namespace recordAppReleaseBuild {
       nullable: false;
       type: 'string';
     };
-    verifiedAt: {
-      displayName: 'VerifiedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
   };
 
   /**
-   * Record a headless local-node24 or awai-vm-linux verification and static app build receipt with deterministic SDK SHA-256 and zero-.sh/.mjs hygiene.
+   * Records a Tauri application release build with CI provenance and artifact digest.
    */
   export interface Params {
-    readonly appId: ActionParam.PrimitiveType<'string'>;
+    readonly artifactDigest?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly appVersion: ActionParam.PrimitiveType<'string'>;
+    readonly buildVersion: ActionParam.PrimitiveType<'string'>;
 
-    readonly dryRunVerified: ActionParam.PrimitiveType<'boolean'>;
+    readonly builtAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ciRunId: ActionParam.PrimitiveType<'string'>;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly executionPlane: ActionParam.PrimitiveType<'string'>;
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hygieneClean: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly mjsFileCount: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly pinnedFileCount: ActionParam.PrimitiveType<'integer'>;
+    readonly targetPlatform: ActionParam.PrimitiveType<'string'>;
 
-    readonly pinnedSourceCount: ActionParam.PrimitiveType<'integer'>;
-
-    readonly releaseId: ActionParam.PrimitiveType<'string'>;
-
-    readonly runtimeProfile: ActionParam.PrimitiveType<'string'>;
-
-    readonly sdkSha256: ActionParam.PrimitiveType<'string'>;
-
-    readonly sdkTreeSha256: ActionParam.PrimitiveType<'string'>;
-
-    readonly shellScriptCount: ActionParam.PrimitiveType<'integer'>;
-
-    readonly sourceCommit: ActionParam.PrimitiveType<'string'>;
-
-    readonly status: ActionParam.PrimitiveType<'string'>;
-
-    readonly unitId: ActionParam.PrimitiveType<'string'>;
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly verifiedAt: ActionParam.PrimitiveType<'timestamp'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a headless local-node24 or awai-vm-linux verification and static app build receipt with deterministic SDK SHA-256 and zero-.sh/.mjs hygiene.
+     * Records a Tauri application release build with CI provenance and artifact digest.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordAppReleaseBuild.Params,
@@ -196,32 +156,32 @@ export namespace recordAppReleaseBuild {
 }
 
 /**
- * Record a headless local-node24 or awai-vm-linux verification and static app build receipt with deterministic SDK SHA-256 and zero-.sh/.mjs hygiene.
- * @param {ActionParam.PrimitiveType<"string">} appId
- * @param {ActionParam.PrimitiveType<"string">} appVersion
- * @param {ActionParam.PrimitiveType<"boolean">} dryRunVerified
+ * Records a Tauri application release build with CI provenance and artifact digest.
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [artifactDigest]
+ * @param {ActionParam.PrimitiveType<"string">} buildVersion
+ * @param {ActionParam.PrimitiveType<"timestamp">} [builtAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} ciRunId
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} executionPlane
- * @param {ActionParam.PrimitiveType<"boolean">} hygieneClean
- * @param {ActionParam.PrimitiveType<"integer">} mjsFileCount
- * @param {ActionParam.PrimitiveType<"integer">} pinnedFileCount
- * @param {ActionParam.PrimitiveType<"integer">} pinnedSourceCount
- * @param {ActionParam.PrimitiveType<"string">} releaseId
- * @param {ActionParam.PrimitiveType<"string">} runtimeProfile
- * @param {ActionParam.PrimitiveType<"string">} sdkSha256
- * @param {ActionParam.PrimitiveType<"string">} sdkTreeSha256
- * @param {ActionParam.PrimitiveType<"integer">} shellScriptCount
- * @param {ActionParam.PrimitiveType<"string">} sourceCommit
- * @param {ActionParam.PrimitiveType<"string">} status
- * @param {ActionParam.PrimitiveType<"string">} unitId
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetPlatform
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"timestamp">} verifiedAt
  */
 export interface recordAppReleaseBuild extends ActionDefinition<recordAppReleaseBuild.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordAppReleaseBuild';
-    description: 'Record a headless local-node24 or awai-vm-linux verification and static app build receipt with deterministic SDK SHA-256 and zero-.sh/.mjs hygiene.';
+    description: 'Records a Tauri application release build with CI provenance and artifact digest.';
     displayName: 'Record App Release Build';
     modifiedEntities: {
       AppReleaseBuild: {
