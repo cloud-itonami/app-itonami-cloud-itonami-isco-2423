@@ -1,0 +1,18 @@
+{
+  "schema": "awai-repo-ci.v1",
+  "image": "awai-ci-android:20261224",
+  "jobs": [
+    {
+      "id": "check",
+      "install": ["pnpm install --frozen-lockfile"],
+      "steps": [{ "id": "check", "run": "pnpm run check" }]
+    },
+    {
+      "id": "apk",
+      "tier": "main",
+      "install": ["pnpm --dir app install --frozen-lockfile", "pnpm --dir app run build:android"],
+      "steps": [{ "id": "debug-apk", "run": "pnpm --dir app run build:android", "timeoutSec": 1800 }],
+      "artifacts": ["app/src-tauri/gen/android/app/build/outputs/apk/universal/debug/app-universal-debug.apk"]
+    }
+  ]
+}

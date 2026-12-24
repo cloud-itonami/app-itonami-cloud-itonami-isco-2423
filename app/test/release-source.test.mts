@@ -174,8 +174,8 @@ test("android-apk.mts writes the committed activity and checks uiMode", async ()
   assert.ok(script.includes("writeFileSync(\n    activity,"));
   assert.ok(script.includes("uiMode"));
   // tauri records how it was started, and Gradle runs that again from src-tauri.
-  assert.ok(script.includes('runPnpm(["run", "tauri", "--", "android", "init", "--ci"])'));
-  assert.ok(script.includes('runPnpm(["run", "tauri", "--", "android", "build",'));
+  assert.ok(script.includes('runPnpm(["run", "tauri", "android", "init", "--ci"])'));
+  assert.ok(script.includes('runPnpm(["run", "tauri", "android", "build",'));
   assert.ok(
     !/execFileSync\([^)]*node_modules\/\.bin\/tauri/.test(script),
     "no direct node_modules/.bin/tauri call",
