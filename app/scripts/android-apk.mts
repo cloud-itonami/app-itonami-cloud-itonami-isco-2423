@@ -85,13 +85,13 @@ export function buildAndroidApk(appRoot = APP_ROOT, baseEnv: NodeJS.ProcessEnv =
   }
   runPnpm(["run", "build"]);
 
-  // Every tauri call goes through `pnpm run tauri --`: tauri records the command it
+  // Every tauri call goes through `pnpm run tauri`: tauri records the command it
   // was started with in gen/android (buildSrc BuildTask.kt), and Gradle runs that
   // command again from src-tauri, where a bare node_modules/.bin path is not found.
   // gen/android is generated, never edited: start from a fresh init each build so
   // no earlier init (or a local patch) carries into the APK.
   rmSync(join(appRoot, "src-tauri/gen/android"), { recursive: true, force: true });
-  runPnpm(["run", "tauri", "--", "android", "init", "--ci"]);
+  runPnpm(["run", "tauri", "android", "init", "--ci"]);
 
   // gen/android is not in git (app/.gitignore). The activity that makes the APK
   // is the committed android/MainActivity.kt, with the package taken from
@@ -139,7 +139,7 @@ export function buildAndroidApk(appRoot = APP_ROOT, baseEnv: NodeJS.ProcessEnv =
     rmSync(join(appRoot, rel), { recursive: true, force: true });
   }
 
-  runPnpm(["run", "tauri", "--", "android", "build", "--debug", "--apk", "--target", "aarch64", "--ci"]);
+  runPnpm(["run", "tauri", "android", "build", "--debug", "--apk", "--target", "aarch64", "--ci"]);
 
   const apkPath = join(
     appRoot,

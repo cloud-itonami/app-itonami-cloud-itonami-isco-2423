@@ -26,7 +26,7 @@ export const REQUIRED_OSDK_FILES = [
   "osdk/generate-sdk.mts",
   "osdk/runtime.mts",
   "osdk/cli.mts",
-  "osdk/runtime.test.mts",
+  "osdk/osdk.test.mts",
   "osdk/ontology.json",
   "osdk/ontology-metadata.json",
   "osdk/sdk-manifest.json",
