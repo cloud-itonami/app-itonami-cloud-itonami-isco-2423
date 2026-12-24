@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 import { ACTION_BINDINGS, CROSS_ONTOLOGY_MODE, ONTOLOGY_RID, type ActionApiName } from "./constants.mts";
@@ -95,5 +95,22 @@ describe("cloud-itonami/app-itonami-cloud-itonami-isco-2423 Palantir OSDK & Koto
     // Reject duplicate execution idempotency violation
     const dup = runtime.executeAction(firstAction, "VALIDATE_AND_EXECUTE", payload);
     assert.equal(dup.ok, false);
+  });
+});
+
+describe("AWAI-4190: the bot profile takes no secret, and none that bots share", () => {
+  const profiles = join(osdkDir, "../hermes/profiles");
+  const files = readdirSync(profiles, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => ({ name: entry.name, text: readFileSync(join(entry.parentPath, entry.name), "utf8") }));
+
+  it("declares no secret in secrets.edn", () => {
+    const secrets = files.filter(({ name }) => name === "secrets.edn");
+    assert.equal(secrets.length, 1);
+    assert.equal(secrets[0].text.replace(/;.*$/gm, "").trim(), "{:env {}}");
+  });
+
+  it("names no shared secret path in any profile file", () => {
+    for (const { name, text } of files) assert.doesNotMatch(text, /\bshared\/|KOTOBA_API_TOKEN/, name);
   });
 });
